@@ -553,6 +553,48 @@ h2.bracket-heading::before,
     hyphens: none;
 }
 
+.hero-social-links {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hero-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-shadow: none;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-social-pill svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.hero-social-pill:hover,
+.hero-social-pill:focus-visible {
+    background-color: #ed2939;
+    border-color: #ed2939;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
 /* ==========================================================================
    6. MAIN SECTIONS
    ========================================================================== */
@@ -1158,6 +1200,48 @@ a:focus-visible .partner-logo-smu img.logo-bw {
     filter: brightness(0.9);
 }
 
+.footer-social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.footer-social-links .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: fit-content;
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-social-links .social-link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-social-links .social-link:hover,
+.footer-social-links .social-link:focus-visible {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-social-links .social-link:hover svg,
+.footer-social-links .social-link:focus-visible svg {
+    color: #ed2939;
+    transform: translateY(-1px);
+}
+
+.footer-social-links .social-link:hover span,
+.footer-social-links .social-link:focus-visible span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .footer-bottom {
     text-align: center;
     border-top: 1px solid #333333;
@@ -1493,6 +1577,16 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
         -moz-hyphens: none;
         -ms-hyphens: none;
         hyphens: none;
+    }
+
+    .hero-social-links {
+        margin-top: 1.2rem;
+        gap: 0.6rem;
+    }
+
+    .hero-social-pill {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.88rem;
     }
 
     /* Introduction Section */
