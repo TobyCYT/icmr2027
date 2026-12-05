@@ -5,6 +5,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICMR 2027 – Call for Brave New Idea Papers | Singapore</title>
+    <meta name="description" content="Call for Brave New Idea papers at ACM ICMR 2027, Singapore: visionary, high-risk research directions in multimedia retrieval." />
+    <meta name="theme-color" content="#ed2939" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ACM ICMR 2027" />
+    <meta property="og:title" content="ICMR 2027 – Call for Brave New Idea Papers | Singapore" />
+    <meta property="og:description" content="Call for Brave New Idea papers at ACM ICMR 2027, Singapore: visionary, high-risk research directions in multimedia retrieval." />
+    <meta property="og:url" content="https://www.icmr2027.org/cfbni" />
+    <meta property="og:image" content="https://www.icmr2027.org/media/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+        /* Enable entrance animations before first paint (skipped for reduced motion).
+           If script.js never runs, the failsafe removes the class so content stays visible. */
+        (function (d) {
+            try {
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim");
+                if (sessionStorage.getItem("icmr-intro-seen")) d.classList.add("skip-intro");
+            } catch (e) {}
+            setTimeout(function () { if (!window.__icmrReady) d.classList.remove("anim"); }, 2500);
+        })(document.documentElement);
+    </script>
     <link rel="icon" type="image/svg+xml" href="media/icmr27-logo.svg" />
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,11 +34,11 @@
         <div class="container nav-container">
             <a href="/" class="navbar-brand"><img src="media/icmr27-logo.svg" alt="ICMR 2027 Logo"
                     class="navbar-logo" />ICMR 2027</a>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
@@ -37,7 +57,7 @@
                         <li><a href="cfgc">Grand Challenge Proposals</a></li>
                     </ul>
                 </li>
-                <li><a href="cfs">Call for Sponsorship</a></li>
+                <li><a href="cfs">Sponsorship</a></li>
                 <li><a href="date">Dates</a></li>
                 <li><a href="attending">Attending</a></li>
                 <li><a href="organization">Organization</a></li>
@@ -45,7 +65,7 @@
         </div>
     </nav>
 
-    <section class="hero-banner">
+    <section class="hero-banner hero-page">
         <div id="video-container">
             <img class="bg-video" src="media/cfc.jpg" alt="Call for Brave New Idea Papers banner" />
             <div class="video-overlay"></div>
@@ -254,13 +274,10 @@
             <div class="footer-bottom">
                 <p class="cmt-acknowledgment">The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p>
                 <p>&copy; 2027 ICMR Conference. All rights reserved.</p>
-                <p>
-                    <a href="#privacy">Privacy Policy</a> |
-                    <a href="#cookie">Cookie Policy</a>
-                </p>
             </div>
         </div>
     </footer>
+    <script src="vendor/anime.min.js"></script>
     <script src="script.js"></script>
 </body>
 

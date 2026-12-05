@@ -6,11 +6,26 @@ html {
 /* ==========================================================================
    1. RESET & BASE STYLES
    ========================================================================== */
+:root {
+    --red: #ed2939;
+    --red-dark: #aa1220;
+    --burgundy: #4a0b12;
+    --burgundy-deep: #5c0812;
+    --ink: #1d1d1f;
+    --muted: #5f6368;
+    --surface: #ffffff;
+    --surface-alt: #f4f4f9;
+    --radius: 14px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Native UI font on every platform (Segoe UI was missing on macOS, which fell back to Tahoma) */
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font);
 }
 
 /* Global Paragraph Styling for Academic Justification */
@@ -29,6 +44,21 @@ p {
 body {
     background-color: #f4f4f9;
     color: #333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Justified text leaves wide gaps on narrow screens: left-align on phones */
+@media (max-width: 600px) {
+    p {
+        text-align: left;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -197,6 +227,7 @@ h2.bracket-heading::before,
 }
 
 .nav-container {
+    max-width: 1360px;
     display: flex;
     justify-content: space-between;
     align-items: stretch;
@@ -213,7 +244,7 @@ h2.bracket-heading::before,
     color: black;
     text-decoration: none;
     padding: 0 55px 0 75px;
-    margin-right: 3.5rem;
+    margin-right: 1.5rem;
     position: relative;
     z-index: 1;
     white-space: nowrap;
@@ -285,14 +316,15 @@ h2.bracket-heading::before,
     color: white;
     text-decoration: none;
     font-weight: 600;
-    font-size: 1rem;
-    padding: 0 0.9rem;
+    font-size: 0.97rem;
+    padding: 0 0.8rem;
     display: flex;
     align-items: center;
     justify-content: center;
     height: 100%;
     box-sizing: border-box;
     border-radius: 0;
+    white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -445,7 +477,7 @@ h2.bracket-heading::before,
     align-items: center;
     overflow: hidden;
     background-color: #000;
-    transition: opacity 1s ease-out;
+    transition: opacity 0.9s ease-out;
 }
 
 .loading-content {
@@ -455,10 +487,52 @@ h2.bracket-heading::before,
     color: white;
 }
 
-.loading-content h1 {
-    font-size: 3rem;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+.loading-title {
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.loading-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    margin: 0.9rem 0 1.8rem;
+    padding-left: 0.5em; /* optically re-centre the letter-spaced word */
+    opacity: 0.85;
+}
+
+.loading-bar {
+    width: min(260px, 60vw);
+    height: 3px;
+    margin: 0 auto 0.9rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.loading-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--red);
+    transition: width 0.5s var(--ease-out);
+}
+
+#loading-screen.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading-screen.is-leaving .loading-content {
+    transform: translateY(-16px) scale(0.98);
+    transition: transform 0.9s var(--ease-out);
+}
+
+.skip-intro #loading-screen {
+    display: none;
 }
 
 .loading-content p {
@@ -471,9 +545,11 @@ h2.bracket-heading::before,
 }
 
 #loading-percentage {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #ed2939;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 /* The Background Video */
@@ -1547,9 +1623,6 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
     }
 
     /* Loading Screen & Hero Banner */
-    .loading-content h1 {
-        font-size: 2rem;
-    }
 
     .loading-content p {
         /* OVERRIDES THE GLOBAL PARAGRAPH RULES */
@@ -1560,9 +1633,6 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
         hyphens: none;
     }
 
-    #loading-percentage {
-        font-size: 1.2rem;
-    }
 
     .banner-text h2 {
         font-size: 1.8rem;
@@ -1795,4 +1865,781 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
 
 .chair-contact a:hover {
     text-decoration: underline;
+}
+/* ==========================================================================
+   9. HOMEPAGE HERO, DEADLINE COUNTDOWN & TRACK CARDS
+   ========================================================================== */
+/* Hamburger is now a <button>: strip native button chrome */
+.hamburger {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+}
+
+.hero-banner.hero-home {
+    height: auto;
+    min-height: min(calc(100vh - 70px), 920px);
+    min-height: min(calc(100svh - 70px), 920px);
+    padding: 5rem 0 6rem;
+}
+
+.hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(90deg, rgba(8, 4, 6, 0.82) 0%, rgba(8, 4, 6, 0.55) 45%, rgba(8, 4, 6, 0.2) 100%),
+        linear-gradient(0deg, rgba(8, 4, 6, 0.55) 0%, transparent 35%);
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero-content {
+    color: #ffffff;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-content p {
+    text-align: left;
+    hyphens: none;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--red);
+    margin-bottom: 1.4rem;
+    max-width: 52ch;
+    line-height: 1.5;
+}
+
+.hero-title {
+    font-size: clamp(3.4rem, 10vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+}
+
+.hero-title span {
+    color: var(--red);
+    text-shadow: none;
+    background: linear-gradient(180deg, #ff5a66 0%, var(--red) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    margin-bottom: 2.2rem;
+}
+
+.hero-meta-sep {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: none;
+    transition: transform 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.btn-primary {
+    background: var(--red);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(237, 41, 57, 0.35);
+}
+
+.btn-primary:hover {
+    background: #ff3647;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(237, 41, 57, 0.45);
+}
+
+.btn-primary:hover svg {
+    transform: translateX(3px);
+}
+
+.btn-ghost {
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.btn-ghost:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--burgundy);
+    transform: translateY(-2px);
+}
+
+.hero-home .hero-social-links {
+    justify-content: flex-start;
+    margin-top: 0;
+}
+
+/* --- Deadline card --- */
+.deadline-card {
+    position: relative;
+    color: #ffffff;
+    padding: 1.8rem 1.8rem 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.deadline-card[hidden] {
+    display: none;
+}
+
+.deadline-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), #ff8a65);
+}
+
+.deadline-card p {
+    text-align: left;
+    hyphens: none;
+}
+
+.deadline-label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.7rem;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 0 rgba(237, 41, 57, 0.7);
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(237, 41, 57, 0.65); }
+    70% { box-shadow: 0 0 0 10px rgba(237, 41, 57, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(237, 41, 57, 0); }
+}
+
+/* Override the global h2 Merlion decoration inside the card */
+.deadline-card h2::before {
+    display: none;
+}
+
+.deadline-name {
+    font-size: 1.35rem;
+    font-weight: 750;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+.deadline-date {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+    margin-bottom: 1.3rem;
+}
+
+.deadline-date span {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 1.3rem;
+}
+
+.cd-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.3rem 0.6rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.cd-num {
+    display: inline-block;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.cd-lbl {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 0.2rem;
+}
+
+.deadline-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease;
+}
+
+.deadline-link:hover {
+    border-color: var(--red);
+}
+
+/* --- Scroll cue --- */
+.scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    z-index: 2;
+    width: 26px;
+    height: 42px;
+    margin-left: -13px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+}
+
+.scroll-cue span {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: #ffffff;
+    animation: scroll-cue 1.8s var(--ease-out) infinite;
+}
+
+@keyframes scroll-cue {
+    0% { transform: translateY(0); opacity: 1; }
+    80% { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 0; }
+}
+
+/* --- Welcome --- */
+.welcome-section {
+    padding: 4.5rem 0;
+}
+
+/* --- Track cards --- */
+.tracks-section {
+    padding: 4rem 0 4.5rem;
+    background: #ffffff;
+}
+
+.track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.track-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.6rem 1.4rem;
+    border-radius: var(--radius);
+    background: var(--surface-alt);
+    border: 1px solid transparent;
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.track-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+}
+
+.track-card:focus-visible {
+    transform: translateY(-4px);
+    background: #ffffff;
+    border-color: #f0d5d8;
+    box-shadow: 0 18px 40px rgba(74, 11, 18, 0.12);
+}
+
+.track-card:hover::after,
+.track-card:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.track-kind {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    background: rgba(237, 41, 57, 0.08);
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+}
+
+.track-card h3 {
+    font-size: 1.3rem;
+    font-weight: 750;
+    color: var(--burgundy);
+    margin-bottom: 0.5rem;
+}
+
+.track-card p {
+    text-align: left;
+    hyphens: none;
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 1.3rem;
+    flex: 1;
+}
+
+.track-due {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.track-due-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 0.25rem;
+}
+
+.track-arrow {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.35rem;
+    width: 20px;
+    height: 20px;
+    fill: var(--red);
+    transition: transform 0.35s var(--ease-out);
+}
+
+.track-card:hover .track-arrow {
+    transform: translateX(4px);
+}
+
+.track-card.is-closed {
+    opacity: 0.6;
+}
+
+.track-card.is-closed .track-due-label {
+    color: var(--red);
+}
+
+/* --- News: subtle refresh --- */
+.news-item {
+    border-radius: var(--radius);
+}
+
+.news-date {
+    background: linear-gradient(160deg, var(--red), var(--red-dark));
+}
+
+/* --- Responsive hero --- */
+/* Two columns down to 900px so the countdown stays above the fold on iPad landscape */
+@media (max-width: 1050px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr);
+        gap: 2rem;
+    }
+
+    .scroll-cue {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .hero-banner.hero-home {
+        padding: 3.5rem 0 5rem;
+    }
+
+    .hero-scrim {
+        background: linear-gradient(180deg, rgba(8, 4, 6, 0.6) 0%, rgba(8, 4, 6, 0.75) 100%);
+    }
+
+    .deadline-card {
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-actions .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .deadline-card {
+        padding: 1.4rem 1.2rem 1.2rem;
+    }
+
+    .countdown {
+        gap: 0.4rem;
+    }
+
+    .welcome-section,
+    .tracks-section {
+        padding: 3rem 0;
+    }
+
+    .track-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   10. SUB-PAGE BANNERS
+   ========================================================================== */
+/* Shorter banners on content pages so the actual information is above the fold */
+.hero-banner.hero-page {
+    height: clamp(260px, 38vh, 380px);
+}
+
+.hero-page .video-overlay {
+    background: linear-gradient(180deg, rgba(10, 4, 6, 0.45) 0%, rgba(10, 4, 6, 0.7) 100%);
+}
+
+.hero-page .banner-text {
+    background: none;
+    padding: 0 1rem;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero-page .banner-text h2 {
+    font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.hero-page .banner-text h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 1rem auto 0;
+    border-radius: 2px;
+    background: var(--red);
+}
+
+.hero-page .banner-text p {
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem) !important;
+    margin-top: 0.8rem;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   11. IMPORTANT DATES AS A TIMELINE
+   ========================================================================== */
+.dates-table tbody {
+    position: relative;
+}
+
+.dates-table th {
+    position: relative;
+    padding-left: 2.4rem;
+}
+
+/* Rail + dot per row */
+.dates-table th::before {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: -1px;
+    width: 2px;
+    background: #ecd3d6;
+}
+
+.dates-table th::after {
+    content: "";
+    position: absolute;
+    left: calc(0.75rem - 5px);
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--red);
+    box-sizing: border-box;
+}
+
+.dates-table tr:first-child th::before {
+    top: 50%;
+}
+
+.dates-table tr:last-child th::before {
+    bottom: 50%;
+}
+
+.dates-table tr:only-child th::before {
+    display: none;
+}
+
+.dates-table tr.is-past th,
+.dates-table tr.is-past td {
+    color: #9aa0a6;
+}
+
+.dates-table tr.is-past th::after {
+    background: #c5c9cd;
+    border-color: #c5c9cd;
+}
+
+.dates-table tr.is-next {
+    background: linear-gradient(90deg, rgba(237, 41, 57, 0.07), rgba(237, 41, 57, 0) 80%);
+}
+
+.dates-table tr.is-next th::after {
+    background: var(--red);
+    box-shadow: 0 0 0 5px rgba(237, 41, 57, 0.18);
+    animation: pulse-dot 2s infinite;
+}
+
+.date-badge {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    background: #eceef0;
+    color: #6b7075;
+    white-space: nowrap;
+}
+
+.is-next .date-badge {
+    background: var(--red);
+    color: #ffffff;
+}
+
+@media (max-width: 1050px) {
+    .dates-table th {
+        padding-left: 2.2rem;
+    }
+
+    .dates-table td {
+        padding-left: 2.2rem;
+        position: relative;
+    }
+
+    .dates-table td::before {
+        content: "";
+        position: absolute;
+        left: 0.75rem;
+        top: 0;
+        bottom: -1px;
+        width: 2px;
+        background: #ecd3d6;
+    }
+
+    .dates-table th::after {
+        top: 1.2rem;
+        margin-top: 0.25rem;
+    }
+
+    .dates-table tr:first-child th::before {
+        top: 1.45rem;
+    }
+
+    .dates-table tr:last-child th::before {
+        bottom: -1px;
+    }
+
+    .dates-table tr:last-child td::before {
+        display: none;
+    }
+
+    .date-badge {
+        display: block;
+        width: fit-content;
+        margin: 0.45rem 0 0;
+    }
+}
+
+/* ==========================================================================
+   12. MOTION (anime.js) — hidden until revealed; only when <html class="anim">
+   Keep this selector list in sync with REVEAL_SELECTOR in script.js.
+   ========================================================================== */
+.anim :is([data-hero],
+    .hero-page .banner-text,
+    .scroll-cue,
+    .bracket-heading,
+    .section-body > p,
+    .section-video,
+    .cfc-content-block > p,
+    .cfc-content-block > h3,
+    .cfc-list,
+    .track-card,
+    .news-item,
+    .partner-logo,
+    .member-card,
+    .dates-table tr,
+    .dates-note,
+    .grant-card,
+    .sponsorship-table-wrapper):not(.is-revealed) {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Hover lifts only where a real pointer exists: on touch screens they stick after a tap */
+@media (hover: hover) and (pointer: fine) {
+    .track-card:hover {
+        transform: translateY(-4px);
+        background: #ffffff;
+        border-color: #f0d5d8;
+        box-shadow: 0 18px 40px rgba(74, 11, 18, 0.12);
+    }
+}
+
+@media (hover: none) {
+    .track-card:hover::after,
+    .track-card:hover .track-arrow,
+    .btn-primary:hover,
+    .btn-ghost:hover,
+    .news-item:hover,
+    .member-card:hover,
+    .grant-card:hover {
+        transform: none;
+    }
+
+    .track-card:active {
+        background: #ffffff;
+        border-color: #f0d5d8;
+    }
+}
+
+/* Phones in landscape: very short viewport, keep the hero compact */
+@media (orientation: landscape) and (max-height: 500px) {
+    .hero-banner.hero-home {
+        min-height: 0;
+        padding: 2rem 0 2.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 8vh + 2rem, 4rem);
+        margin-bottom: 0.8rem;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 0.8rem;
+    }
+
+    .hero-meta {
+        font-size: 1.05rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.3rem;
+    }
+
+    .hero-banner.hero-page {
+        height: 220px;
+    }
 }

@@ -1,3 +1,6 @@
+// Signals the inline <head> failsafe that scripts loaded (keeps .anim reveal styles active)
+window.__icmrReady = true;
+
 // Variable declarations
 let vid1, vid2;
 let isVid1Active = true;
@@ -68,16 +71,21 @@ function getSingaporeNow() {
 // Uses the sunrise-sunset API for precise twilight windows; falls back to
 // a simple hour-based rule if the API is unavailable.
 // ---------------------------------------------------------------------------
+// Sunrise/sunset only changes per day: fetch once per Singapore date, not every minute.
+let sunCache = null;
+
 async function syncBackground() {
   const { now, sgDateString } = getSingaporeNow();
 
   try {
-    const sunRes = await fetch(
-      `https://api.sunrise-sunset.org/json?lat=1.2897&lng=103.8501&date=${sgDateString}&formatted=0`,
-    );
-    if (!sunRes.ok) throw new Error("Sunrise API non-OK");
-
-    const sunData = await sunRes.json();
+    if (!sunCache || sunCache.date !== sgDateString) {
+      const sunRes = await fetch(
+        `https://api.sunrise-sunset.org/json?lat=1.2897&lng=103.8501&date=${sgDateString}&formatted=0`,
+      );
+      if (!sunRes.ok) throw new Error("Sunrise API non-OK");
+      sunCache = { date: sgDateString, data: await sunRes.json() };
+    }
+    const sunData = sunCache.data;
     const sunrise = new Date(sunData.results.sunrise);
     const sunset = new Date(sunData.results.sunset);
 
@@ -274,6 +282,8 @@ document.addEventListener("DOMContentLoaded", () => {
       hamburger.classList.remove("active");
       navOverlay.classList.remove("active");
       document.body.classList.remove("menu-open");
+      hamburger.setAttribute("aria-expanded", "false");
+      hamburger.setAttribute("aria-label", "Open menu");
     };
 
     const openMenu = () => {
@@ -281,7 +291,16 @@ document.addEventListener("DOMContentLoaded", () => {
       hamburger.classList.add("active");
       navOverlay.classList.add("active");
       document.body.classList.add("menu-open");
+      hamburger.setAttribute("aria-expanded", "true");
+      hamburger.setAttribute("aria-label", "Close menu");
     };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("active")) {
+        closeMenu();
+        hamburger.focus();
+      }
+    });
 
     hamburger.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -322,9 +341,24 @@ document.addEventListener("DOMContentLoaded", () => {
         e.stopPropagation();
         const parentLi = toggle.closest("li.dropdown");
         if (parentLi) {
+          // Only one dropdown open at a time
+          navLinks.querySelectorAll("li.dropdown.open").forEach((li) => {
+            if (li !== parentLi) li.classList.remove("open");
+          });
           parentLi.classList.toggle("open");
         }
       });
+    });
+
+    // Touch devices on the desktop nav (e.g. iPad landscape) open dropdowns by tap:
+    // close them when tapping anywhere outside, or on Escape.
+    const closeDropdowns = () =>
+      navLinks.querySelectorAll("li.dropdown.open").forEach((li) => li.classList.remove("open"));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest("li.dropdown")) closeDropdowns();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDropdowns();
     });
 
     // Automatically highlight active page link and parent dropdown
@@ -375,95 +409,69 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", checkNavOverflow);
   }
 
-  // --- LOADING SCREEN LOGIC ---
+  // --- LOADING SCREEN (first visit per session only) ---
+  // Waits for the hero video that will actually be shown (not all three loops),
+  // then lifts the curtain and plays the hero entrance animation.
   const loadingScreen = document.getElementById("loading-screen");
-  const progressText = document.getElementById("loading-percentage");
-  const bgVideo = document.getElementById("bg-video");
 
-  if (loadingScreen && progressText) {
-    let isFullyLoaded = false;
-    const zoomInStartTime = 8.0;
-
-    // Loop the loading video before its zoom-in edit point
-    if (bgVideo) {
-      bgVideo.addEventListener("timeupdate", () => {
-        if (!isFullyLoaded && bgVideo.currentTime >= zoomInStartTime) {
-          bgVideo.currentTime = 0;
-          bgVideo.play().catch(() => { });
-        }
-      });
-    }
-
-    // VIP assets to preload before dismissing the loading screen
-    const vipAssets = [
-      "media/golden-hour.mp4",
-      "media/day.mp4",
-      "media/night.mp4",
-      "media/merlion-logo.svg",
-      "media/sigmm.png",
-      "media/smu-scis.png",
-      "media/smu-scis-bw.png",
-      "media/6estates.png",
-    ];
-
-    let loadedCount = 0;
-    const totalAssets = vipAssets.length;
+  if (loadingScreen) {
+    const progressText = document.getElementById("loading-percentage");
+    const progressBar = document.getElementById("loading-bar-fill");
+    const bgVideo = document.getElementById("bg-video");
+    const imageAssets = ["media/merlion-logo.svg", "media/icmr27-logo.svg"];
+    const totalSteps = imageAssets.length + 1; // + hero video
+    let doneSteps = 0;
     let isDismissing = false;
+
+    const setProgress = (pct) => {
+      if (progressText) progressText.textContent = pct + "%";
+      if (progressBar) progressBar.style.width = pct + "%";
+    };
 
     const dismissLoadingScreen = () => {
       if (isDismissing) return;
       isDismissing = true;
+      setProgress(100);
+      try { sessionStorage.setItem("icmr-intro-seen", "1"); } catch (e) { }
 
-      progressText.innerText = "100%";
-      loadingScreen.style.opacity = "0";
-
+      loadingScreen.classList.add("is-leaving");
       setTimeout(() => {
-        loadingScreen.style.display = "none";
-        isFullyLoaded = true;
-      }, 1000);
+        if (bgVideo) bgVideo.pause();
+        loadingScreen.remove();
+      }, 900);
+      setTimeout(onIntroDone, 350);
     };
 
-    // Hard failsafe: drop the curtain after 8 seconds regardless
-    setTimeout(dismissLoadingScreen, 8000);
-
-    const updateProgress = () => {
+    const step = () => {
       if (isDismissing) return;
-
-      loadedCount++;
-      const percentage = Math.min(99, Math.floor((loadedCount / totalAssets) * 100));
-      progressText.innerText = percentage + "%";
-
-      if (loadedCount >= totalAssets) {
-        if ((vid1 && vid1.readyState >= 3) || (vid2 && vid2.readyState >= 3)) {
-          dismissLoadingScreen();
-        } else {
-          if (vid1) vid1.addEventListener("playing", dismissLoadingScreen, { once: true });
-          if (vid2) vid2.addEventListener("playing", dismissLoadingScreen, { once: true });
-          setTimeout(dismissLoadingScreen, 1200);
-        }
-      }
+      doneSteps++;
+      setProgress(Math.min(99, Math.floor((doneSteps / totalSteps) * 100)));
+      if (doneSteps >= totalSteps) setTimeout(dismissLoadingScreen, 300);
     };
 
-    if (totalAssets === 0) updateProgress();
-
-    vipAssets.forEach((src) => {
-      if (src.endsWith(".mp4") || src.endsWith(".webm")) {
-        const video = document.createElement("video");
-        video.muted = true;
-        video.playsInline = true;
-        video.preload = "auto";
-        video.addEventListener("canplaythrough", updateProgress, { once: true });
-        video.addEventListener("error", updateProgress, { once: true });
-        video.src = src;
-        video.load();
-      } else {
-        const img = new Image();
-        img.onload = updateProgress;
-        img.onerror = updateProgress;
-        img.src = src;
-      }
+    imageAssets.forEach((src) => {
+      const img = new Image();
+      img.onload = img.onerror = step;
+      img.src = src;
     });
+
+    if (!vid1 || vid1.readyState >= 3) {
+      step();
+    } else {
+      let videoDone = false;
+      const videoStep = () => { if (!videoDone) { videoDone = true; step(); } };
+      vid1.addEventListener("canplay", videoStep, { once: true });
+      vid1.addEventListener("error", videoStep, { once: true });
+    }
+
+    // Hard failsafe: never hold visitors longer than 6 seconds
+    setTimeout(dismissLoadingScreen, 6000);
+  } else {
+    onIntroDone();
   }
+
+  // Deadlines: countdown on the homepage, statuses on pages with date tables
+  initDeadlines();
 
   // Sync video background (API-based refinement), then refresh every minute
   syncBackground();
@@ -557,4 +565,293 @@ function initCalendarDropdowns() {
       m.previousElementSibling?.classList.remove("active");
     });
   });
+}
+
+
+// ===========================================================================
+// MOTION — anime.js powered entrances and scroll reveals.
+// Everything is opt-in via the .anim class set in <head>; reduced-motion users
+// and browsers where anime.js failed to load simply see static content.
+// ===========================================================================
+const A = window.anime;
+const canAnimate =
+  document.documentElement.classList.contains("anim") &&
+  !!A && typeof A.animate === "function" && "IntersectionObserver" in window;
+if (!canAnimate) document.documentElement.classList.remove("anim");
+
+// Must stay in sync with the matching ".anim :is(...)" rule in styles.css
+const REVEAL_SELECTOR = [
+  ".bracket-heading",
+  ".section-body > p",
+  ".section-video",
+  ".cfc-content-block > p",
+  ".cfc-content-block > h3",
+  ".cfc-list",
+  ".track-card",
+  ".news-item",
+  ".partner-logo",
+  ".member-card",
+  ".dates-table tr",
+  ".dates-note",
+  ".grant-card",
+  ".sponsorship-table-wrapper",
+].join(",");
+
+// Inline styles are cleared afterwards so CSS hover transforms and dropdown
+// stacking keep working (a leftover transform would trap .cal-menu z-index).
+function clearMotionStyles(el) {
+  el.style.opacity = "";
+  el.style.transform = "";
+  el.classList.add("is-revealed");
+}
+
+function revealGroup(elements, { y = 28, delay = 0, step = 70, duration = 800 } = {}) {
+  if (!elements.length) return;
+  A.animate(elements, {
+    opacity: [0, 1],
+    translateY: [y, 0],
+    duration,
+    delay: A.stagger(step, { start: delay }),
+    ease: "outQuart",
+    onComplete: () => elements.forEach(clearMotionStyles),
+  });
+}
+
+function initScrollReveal() {
+  if (!canAnimate) return;
+  const targets = document.querySelectorAll(REVEAL_SELECTOR);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+      visible.forEach((el) => observer.unobserve(el));
+      // Keep document order so groups cascade top-to-bottom
+      visible.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      revealGroup(visible);
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+  );
+  targets.forEach((el) => observer.observe(el));
+}
+
+let introHasRun = false;
+function onIntroDone() {
+  if (introHasRun) return;
+  introHasRun = true;
+  if (!canAnimate) return;
+
+  const heroItems = Array.from(document.querySelectorAll("[data-hero], .hero-page .banner-text"))
+    .filter((el) => !el.hidden);
+  revealGroup(heroItems, { y: 36, delay: 120, step: 110, duration: 1000 });
+
+  const cue = document.querySelector(".scroll-cue");
+  if (cue) A.animate(cue, { opacity: [0, 1], duration: 800, delay: 1200, ease: "outQuad", onComplete: () => clearMotionStyles(cue) });
+}
+
+document.addEventListener("DOMContentLoaded", initScrollReveal);
+
+// ===========================================================================
+// DEADLINES — date.html is the single source of truth. Every row whose
+// calendar button has data-type="aoe" is a deadline at 23:59:59 AoE (UTC-12).
+// ===========================================================================
+const CONFERENCE = {
+  title: "ICMR 2027 in Singapore",
+  label: "Conference begins",
+  start: new Date("2027-06-07T09:00:00+08:00"),
+  dateText: "7–10 June 2027 · Singapore",
+};
+
+const aoeDeadline = (isoDate) => new Date(isoDate + "T23:59:59-12:00");
+
+function collectDeadlines(doc) {
+  const out = [];
+  doc.querySelectorAll(".dates-table tr").forEach((tr) => {
+    const btn = tr.querySelector('.cal-btn[data-type="aoe"][data-start]');
+    const th = tr.querySelector("th");
+    if (!btn || !th) return;
+    out.push({ title: th.textContent.trim(), iso: btn.dataset.start, due: aoeDeadline(btn.dataset.start) });
+  });
+  return out.sort((a, b) => a.due - b.due);
+}
+
+const fmtDay = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+const fmtLocal = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const prettyTitle = (t) => t.replace(/\s+Deadline$/i, "").replace(/\s*\(.*\)$/, "");
+
+function initDeadlines() {
+  const onDatesPage = document.querySelector(".dates-table");
+  if (onDatesPage) markDateRows();
+
+  const card = document.getElementById("next-deadline");
+  const trackCards = document.querySelectorAll(".track-card[data-deadline]");
+  if (!card && !trackCards.length) return;
+
+  const source = document.querySelector('.cal-btn[data-type="aoe"]')
+    ? Promise.resolve(document)
+    : fetch("date", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then((html) => new DOMParser().parseFromString(html, "text/html"));
+
+  source
+    .then((doc) => {
+      const deadlines = collectDeadlines(doc);
+      updateTrackCards(trackCards, deadlines);
+      if (card) startCountdown(card, deadlines);
+    })
+    .catch(() => {
+      // Dates page unreachable: still count down to the conference itself
+      if (card) startCountdown(card, []);
+    });
+}
+
+function updateTrackCards(cards, deadlines) {
+  const now = new Date();
+  cards.forEach((cardEl) => {
+    const match = deadlines.find((d) => d.title === cardEl.dataset.deadline);
+    if (!match) return;
+    const dateEl = cardEl.querySelector(".track-due-date");
+    if (dateEl) dateEl.textContent = fmtDay.format(new Date(match.iso + "T00:00:00Z"));
+    if (match.due < now) {
+      cardEl.classList.add("is-closed");
+      const label = cardEl.querySelector(".track-due-label");
+      if (label) label.textContent = "Closed";
+    }
+  });
+}
+
+function startCountdown(card, deadlines) {
+  const els = {
+    label: card.querySelector(".deadline-label"),
+    name: card.querySelector("#nd-name"),
+    date: card.querySelector("#nd-date"),
+    days: card.querySelector("#nd-days"),
+    hours: card.querySelector("#nd-hours"),
+    mins: card.querySelector("#nd-mins"),
+    secs: card.querySelector("#nd-secs"),
+  };
+  let target = null;
+  let countingUp = false;
+  const last = {};
+
+  const pickTarget = () => {
+    const now = new Date();
+    const upcoming = deadlines.filter((d) => d.due > now);
+    if (upcoming.length) {
+      const first = upcoming[0];
+      const sameDay = upcoming.filter((d) => d.iso === first.iso);
+      els.label.lastChild.textContent = sameDay.length > 1 ? "Next deadlines" : "Next deadline";
+      els.name.textContent = sameDay.map((d) => prettyTitle(d.title)).join(" & ");
+      els.date.innerHTML = "";
+      const main = document.createElement("strong");
+      main.textContent = fmtDay.format(new Date(first.iso + "T00:00:00Z")) + " · 23:59 AoE";
+      const local = document.createElement("span");
+      local.textContent = "Your time: " + fmtLocal.format(first.due);
+      els.date.append(main, local);
+      return first.due;
+    }
+    if (CONFERENCE.start > now) {
+      els.label.lastChild.textContent = CONFERENCE.label;
+      els.name.textContent = CONFERENCE.title;
+      els.date.textContent = CONFERENCE.dateText;
+      return CONFERENCE.start;
+    }
+    return null;
+  };
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  const setUnit = (key, value) => {
+    if (last[key] === value) return;
+    last[key] = value;
+    if (key === "days" && countingUp) return;
+    els[key].textContent = value;
+    if (canAnimate && key !== "days") {
+      A.animate(els[key], { translateY: ["-35%", "0%"], opacity: [0.2, 1], duration: 420, ease: "outQuart" });
+    }
+  };
+
+  const tick = () => {
+    const ms = target - Date.now();
+    if (ms <= 0) {
+      target = pickTarget();
+      if (!target) { card.hidden = true; clearInterval(timer); }
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    setUnit("days", String(Math.floor(s / 86400)));
+    setUnit("hours", pad(Math.floor((s % 86400) / 3600)));
+    setUnit("mins", pad(Math.floor((s % 3600) / 60)));
+    setUnit("secs", pad(s % 60));
+  };
+
+  target = pickTarget();
+  if (!target) return;
+  card.hidden = false;
+
+  // If the hero entrance already ran, the card missed it: reveal it now
+  if (canAnimate && introHasRun) revealGroup([card], { y: 36, duration: 900 });
+
+  tick();
+  const timer = setInterval(tick, 1000);
+
+  // Days count up from zero once, for a bit of life on first view
+  if (canAnimate) {
+    countingUp = true;
+    const counter = { v: 0 };
+    A.animate(counter, {
+      v: Number(last.days),
+      duration: 1400,
+      delay: 500,
+      ease: "outExpo",
+      onUpdate: () => { els.days.textContent = Math.round(counter.v); },
+      onComplete: () => { countingUp = false; els.days.textContent = last.days; },
+    });
+  }
+}
+
+// Dates tables: mark passed rows and highlight what's next, as a timeline
+function markDateRows() {
+  const now = new Date();
+  const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  const rows = [];
+
+  document.querySelectorAll(".dates-table tr").forEach((tr) => {
+    const td = tr.querySelector("td");
+    const th = tr.querySelector("th");
+    if (!td || !th) return;
+    const btn = td.querySelector(".cal-btn[data-start]");
+    let iso = btn && btn.dataset.type === "aoe" ? btn.dataset.start : null;
+    if (!iso) {
+      // e.g. "02 Jan 2027" or a range "07-10 Jun 2027" (uses the last day)
+      const m = td.textContent.match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/);
+      if (!m || !(m[2].toLowerCase() in MONTHS)) return;
+      iso = `${m[3]}-${pad2(MONTHS[m[2].toLowerCase()] + 1)}-${pad2(m[1])}`;
+    }
+    rows.push({ tr, th, iso, due: aoeDeadline(iso) });
+  });
+
+  const upcoming = rows.filter((r) => r.due > now).sort((a, b) => a.due - b.due);
+  const nextIso = upcoming.length ? upcoming[0].iso : null;
+
+  rows.forEach((r) => {
+    let badge = null;
+    if (r.due <= now) {
+      r.tr.classList.add("is-past");
+      badge = "Passed";
+    } else if (r.iso === nextIso) {
+      r.tr.classList.add("is-next");
+      // Floor, to agree with the homepage countdown's "days" figure
+      const days = Math.floor((r.due - now) / 86400000);
+      badge = days < 1 ? "Next · under a day left" : `Next · ${days} day${days === 1 ? "" : "s"} left`;
+    }
+    if (badge) {
+      const span = document.createElement("span");
+      span.className = "date-badge";
+      span.textContent = badge;
+      r.th.appendChild(span);
+    }
+  });
+}
+
+function pad2(n) {
+  return String(n).padStart(2, "0");
 }
