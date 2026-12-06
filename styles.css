@@ -2409,7 +2409,7 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
     background: var(--red);
 }
 
-.hero-page .banner-text p {
+.hero-page:not(.call-hero) .banner-text p {
     font-size: clamp(0.95rem, 1.8vw, 1.15rem) !important;
     margin-top: 0.8rem;
     opacity: 0.9;
@@ -2554,6 +2554,7 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
    ========================================================================== */
 .anim :is([data-hero],
     .hero-page .banner-text,
+    .call-illo-wrap,
     .scroll-cue,
     .bracket-heading,
     .section-body > p,
@@ -2641,5 +2642,449 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
 
     .hero-banner.hero-page {
         height: 220px;
+    }
+}
+
+/* ==========================================================================
+   13. CALL PAGES BANNER (breadcrumb, summary, key dates, sibling tabs)
+   ========================================================================== */
+.hero-banner.hero-page.call-hero {
+    height: auto;
+    min-height: 480px;
+    padding-top: 4.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+/* Generated artwork replaces photos: deep burgundy stage + halftone canvas */
+.call-hero #video-container {
+    background:
+        radial-gradient(120% 140% at 85% 30%, #4a0b12 0%, #24060b 45%, #0e0507 100%);
+}
+
+/* Brand halftone dot texture, fading in towards the illustration side */
+.call-hero #video-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(237, 41, 57, 0.35) 1.4px, transparent 1.6px);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 25%, #000 85%);
+    mask-image: linear-gradient(100deg, transparent 25%, #000 85%);
+}
+
+.call-hero .video-overlay {
+    background: linear-gradient(90deg, rgba(14, 5, 7, 0.75) 0%, rgba(14, 5, 7, 0.25) 45%, transparent 70%);
+}
+
+.call-hero > .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.hero-page .call-hero-text {
+    max-width: min(780px, 56%);
+    padding: 0;
+    text-align: left;
+}
+
+.hero-page .call-hero-text h2 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+}
+
+.hero-page .call-hero-text h2::after {
+    margin: 1rem 0 0;
+}
+
+.call-hero-text p {
+    text-align: left;
+    hyphens: none;
+}
+
+.call-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem !important;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.9rem;
+}
+
+.call-kicker-sep {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.call-lede {
+    font-size: clamp(1rem, 1.6vw, 1.2rem) !important;
+    line-height: 1.55;
+    max-width: 58ch;
+    margin-top: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.call-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+    text-shadow: none;
+}
+
+.call-facts[hidden] {
+    display: none;
+}
+
+.call-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 150px;
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.call-fact.is-primary {
+    background: linear-gradient(150deg, rgba(237, 41, 57, 0.85), rgba(170, 18, 32, 0.85));
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 30px rgba(237, 41, 57, 0.3);
+}
+
+.call-fact.is-past {
+    opacity: 0.7;
+}
+
+.cf-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.cf-value {
+    font-size: 1.1rem;
+    font-weight: 750;
+    color: #ffffff;
+}
+
+.cf-meta {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Sibling-track tabs along the bottom edge */
+.call-tabs {
+    position: relative;
+    z-index: 2;
+    margin-top: 2.8rem;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.call-tabs .container {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.call-tabs .container::-webkit-scrollbar {
+    display: none;
+}
+
+.call-tabs a {
+    position: relative;
+    padding: 1rem 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.call-tabs a:first-child {
+    margin-left: -1.3rem;
+}
+
+.call-tabs a::after {
+    content: "";
+    position: absolute;
+    left: 1.3rem;
+    right: 1.3rem;
+    bottom: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.call-tabs a:hover {
+    color: #ffffff;
+}
+
+.call-tabs a:hover::after {
+    transform: scaleX(0.5);
+}
+
+.call-tabs a[aria-current="page"] {
+    color: #ffffff;
+}
+
+.call-tabs a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+@media (max-width: 900px) {
+    .hero-banner.hero-page.call-hero {
+        min-height: 0;
+        padding-top: 3rem;
+    }
+
+    .call-hero .video-overlay {
+        background: linear-gradient(180deg, rgba(14, 5, 7, 0.45) 0%, rgba(14, 5, 7, 0.3) 55%, rgba(14, 5, 7, 0.6) 100%);
+    }
+}
+
+@media (max-width: 576px) {
+    .call-fact {
+        flex: 1 1 calc(50% - 0.75rem);
+        min-width: 0;
+        padding: 0.7rem 0.9rem;
+    }
+
+    .call-fact.is-primary {
+        flex-basis: 100%;
+    }
+
+    .call-tabs {
+        margin-top: 2rem;
+    }
+
+    .call-tabs a {
+        padding: 0.9rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .call-tabs a:first-child {
+        margin-left: -1rem;
+    }
+
+    .call-tabs a::after {
+        left: 1rem;
+        right: 1rem;
+    }
+}
+
+/* ==========================================================================
+   14. CALL PAGE ILLUSTRATIONS (inline SVG line art, one scene per call)
+   Base styles are the meaningful "finished" frame; keyframes animate around it,
+   so with reduced motion each scene still reads correctly.
+   ========================================================================== */
+.call-illo-wrap {
+    position: absolute;
+    z-index: 1;
+    right: max(2rem, calc((100% - 1200px) / 2 + 2rem));
+    top: 0;
+    bottom: 52px; /* clear the sibling tabs */
+    margin: auto 0;
+    width: min(40vw, 520px);
+    aspect-ratio: 560 / 420;
+    pointer-events: none;
+}
+
+.call-illo {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 18px rgba(237, 41, 57, 0.18));
+}
+
+/* Staggered parts use animation-delay: calc(var(--d) - 120s). The negative offset
+   (a multiple of every loop length here) starts each loop mid-cycle and in phase,
+   so nothing sits in its resting pose while waiting for its first turn. */
+
+/* Pivot animated parts on their own centre. Elements positioned with an SVG
+   transform attribute are excluded: CSS transform-origin would skew that too. */
+.call-illo *:not([transform]) {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.call-illo text {
+    font-family: var(--font);
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+.call-illo .ln { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.call-illo .ac { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.call-illo .mut { stroke: rgba(255, 255, 255, 0.38); }
+.call-illo .fl { fill: rgba(255, 255, 255, 0.05); }
+.call-illo .ac.fl { fill: rgba(237, 41, 57, 0.1); }
+.call-illo .fr { fill: var(--red); }
+.call-illo .fw { fill: #ffffff; }
+.call-illo .o3 { opacity: 0.3; }
+.call-illo .o5 { opacity: 0.5; }
+.call-illo .o7 { opacity: 0.75; }
+.call-illo .badge-num { font-size: 15px; fill: #ffffff; }
+
+/* --- Regular Papers: query -> scan -> ranked matches (10s loop) --- */
+.illo-papers .p-query { fill: rgba(255, 255, 255, 0.6); transform-origin: left center; animation: p-type 10s infinite; }
+.illo-papers .p-caret { fill: var(--red); animation: p-blink 1s steps(1) infinite; }
+.illo-papers .p-hint { font-size: 12px; letter-spacing: 0.18em; fill: rgba(255, 255, 255, 0.4); }
+.illo-papers .p-card:not(.is-match) { opacity: 0.38; animation: p-dim 10s infinite; }
+.illo-papers .is-match .p-frame { stroke: var(--red); stroke-width: 3; animation: p-match 10s infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-papers .p-badge { animation: p-badge 10s infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-papers .p-scan { fill: var(--red); opacity: 0; filter: drop-shadow(0 0 6px var(--red)); animation: p-scan 10s infinite; }
+
+@keyframes p-type { 0% { transform: scaleX(0); } 18%, 100% { transform: scaleX(1); } }
+@keyframes p-blink { 50% { opacity: 0; } }
+@keyframes p-dim { 0%, 30% { opacity: 1; } 38%, 92% { opacity: 0.38; } 100% { opacity: 1; } }
+@keyframes p-match { 0%, 32% { stroke: rgba(255, 255, 255, 0.85); stroke-width: 2.5; } 38%, 92% { stroke: #ed2939; stroke-width: 3; } 100% { stroke: rgba(255, 255, 255, 0.85); } }
+@keyframes p-badge { 0%, 36% { transform: scale(0); } 41% { transform: scale(1.25); } 45%, 92% { transform: scale(1); } 97%, 100% { transform: scale(0); } }
+@keyframes p-scan {
+    0%, 19% { transform: translateY(0); opacity: 0; }
+    21% { opacity: 1; }
+    33% { transform: translateY(270px); opacity: 1; }
+    35%, 100% { transform: translateY(270px); opacity: 0; }
+}
+
+/* --- Brave New Ideas: bulb lights up, rays and sparks pulse --- */
+.illo-ideas .i-glow { animation: i-glow 4s ease-in-out infinite; }
+.illo-ideas .i-ray { transform-box: view-box; transform-origin: 280px 182px; animation: i-ray 2.4s ease-in-out infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-ideas .i-filament { stroke-width: 3.5; filter: drop-shadow(0 0 6px #ff4757); animation: i-fil 4s ease-in-out infinite; }
+.i-spark { animation: i-spark 3s ease-in-out infinite; animation-delay: calc(var(--d) - 120s); }
+
+@keyframes i-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes i-ray { 0%, 100% { opacity: 0.35; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.03); } }
+@keyframes i-fil { 0%, 100% { stroke: #ed2939; } 50% { stroke: #ffd6da; } }
+@keyframes i-spark { 0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.3; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+
+/* --- Demonstrations: cursor clicks RUN, chart re-renders (6s loop) --- */
+.illo-demos .d-screen { fill: rgba(0, 0, 0, 0.28); stroke: rgba(255, 255, 255, 0.2); }
+.illo-demos .btn-txt { font-size: 12px; letter-spacing: 0.12em; fill: #ffffff; }
+.illo-demos .d-bar { transform-origin: bottom center; animation: d-bar 6s var(--ease-out) infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-demos .d-btn { animation: d-btn 6s infinite; }
+.illo-demos .d-ripple { fill: none; stroke: #ffffff; stroke-width: 2; opacity: 0; animation: d-ripple 6s infinite; }
+.illo-demos .d-cursor { transform-box: view-box; transform-origin: 0 0; transform: translate(420px, 102px); animation: d-cursor 6s ease-in-out infinite; }
+
+@keyframes d-bar { 0%, 30% { transform: scaleY(1); } 33% { transform: scaleY(0.12); } 52%, 100% { transform: scaleY(1); } }
+@keyframes d-btn { 0%, 27% { transform: scale(1); } 29% { transform: scale(0.9); } 32%, 100% { transform: scale(1); } }
+@keyframes d-ripple { 0%, 28% { transform: scale(0.3); opacity: 0; } 29% { opacity: 0.9; } 40%, 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes d-cursor {
+    0% { transform: translate(250px, 210px); }
+    25%, 34% { transform: translate(408px, 92px); }
+    60% { transform: translate(330px, 160px); }
+    80% { transform: translate(150px, 150px); }
+    100% { transform: translate(250px, 210px); }
+}
+
+/* --- Workshops: participants take turns speaking; ideas cross the table --- */
+.illo-workshops .w-head-ac { stroke: var(--red); }
+.illo-workshops .w-link { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 8; opacity: 0.55; animation: w-link 6.4s linear infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-workshops .bub { fill: #ffffff; }
+.illo-workshops .dot { fill: var(--burgundy); animation: w-dot 1.2s ease-in-out infinite; }
+.illo-workshops .dot:nth-of-type(2) { animation-delay: 0.15s; }
+.illo-workshops .dot:nth-of-type(3) { animation-delay: 0.3s; }
+.illo-workshops .w-bubble > * { animation: w-pop 6.4s var(--ease-out) infinite; animation-delay: calc(var(--d) - 120s); }
+
+@keyframes w-link { 0% { stroke-dashoffset: 0; opacity: 0.15; } 20%, 60% { opacity: 0.75; } 100% { stroke-dashoffset: -140; opacity: 0.15; } }
+@keyframes w-dot { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes w-pop { 0% { transform: scale(0); opacity: 0; } 6% { transform: scale(1.1); opacity: 1; } 10%, 38% { transform: scale(1); opacity: 1; } 46%, 100% { transform: scale(0.6); opacity: 0; } }
+
+/* --- Tutorials: slides advance, pointer follows, a hand goes up (9s loop) --- */
+.illo-tutorials .t-slide { opacity: 0; animation: t-slide 9s infinite; }
+.illo-tutorials .t-slide.s1 { opacity: 1; animation-delay: 0s; }
+.illo-tutorials .t-slide.s2 { animation-delay: 3s; }
+.illo-tutorials .t-slide.s3 { animation-delay: 6s; }
+.illo-tutorials .t-dot { fill: rgba(255, 255, 255, 0.35); animation: t-dot 9s infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-tutorials .t-dot:first-of-type { fill: var(--red); }
+.illo-tutorials .t-pointer { transform-box: view-box; transform-origin: 114px 204px; animation: t-point 9s ease-in-out infinite; }
+.illo-tutorials .t-hand { transform-box: view-box; transform-origin: 330px 400px; opacity: 0; animation: t-hand 9s var(--ease-out) infinite; }
+
+@keyframes t-slide { 0% { opacity: 0; } 3%, 31% { opacity: 1; } 35%, 100% { opacity: 0; } }
+@keyframes t-dot { 0%, 33% { fill: #ed2939; } 34%, 100% { fill: rgba(255, 255, 255, 0.35); } }
+@keyframes t-point { 0%, 30% { transform: rotate(0deg); } 36%, 63% { transform: rotate(14deg); } 69%, 96% { transform: rotate(-6deg); } 100% { transform: rotate(0deg); } }
+@keyframes t-hand { 0%, 70% { transform: rotate(-30deg); opacity: 0; } 74%, 92% { transform: rotate(0deg); opacity: 1; } 96%, 100% { transform: rotate(-30deg); opacity: 0; } }
+
+/* --- Grand Challenges: scores climb, #3 overtakes #2 (8s loop) --- */
+.illo-challenges .g-head { font-size: 13px; letter-spacing: 0.2em; text-anchor: start; fill: rgba(255, 255, 255, 0.55); }
+.illo-challenges .g-top { fill: rgba(237, 41, 57, 0.16); }
+.illo-challenges .g-track { fill: rgba(255, 255, 255, 0.1); }
+.illo-challenges .g-score { transform-origin: left center; animation: g-score 8s var(--ease-out) infinite; animation-delay: calc(var(--d) - 120s); }
+.illo-challenges .g-row.r2 { animation: g-down 8s ease-in-out infinite; }
+.illo-challenges .g-row.r3 { animation: g-up 8s ease-in-out infinite; }
+.illo-challenges .r3 .g-score { animation: g-surge 8s var(--ease-out) infinite; }
+.illo-challenges .g-star { filter: drop-shadow(0 0 6px #ff4757); animation: i-glow 3s ease-in-out infinite; }
+
+@keyframes g-score { 0% { transform: scaleX(0); } 18%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes g-surge { 0% { transform: scaleX(0); } 18%, 40% { transform: scaleX(1); } 52%, 92% { transform: scaleX(1.16); } 100% { transform: scaleX(0); } }
+@keyframes g-down { 0%, 45% { transform: translateY(0); } 55%, 90% { transform: translateY(56px); } 98%, 100% { transform: translateY(0); } }
+@keyframes g-up { 0%, 45% { transform: translateY(0); } 55%, 90% { transform: translateY(-56px); } 98%, 100% { transform: translateY(0); } }
+
+/* --- Placement on smaller screens --- */
+@media (max-width: 1050px) {
+    .call-illo-wrap {
+        width: min(38vw, 400px);
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-page .call-hero-text {
+        max-width: 100%;
+    }
+
+    /* Narrow screens: the scene sits faintly behind the text */
+    .call-illo-wrap {
+        right: -6%;
+        top: 1rem;
+        bottom: auto;
+        margin: 0;
+        width: min(78vw, 420px);
+    }
+
+    /* Dim the drawing itself, not the wrapper: the entrance animation fades the
+       wrapper to full opacity, which would otherwise flash bright then snap dark. */
+    .call-illo-wrap .call-illo {
+        opacity: 0.22;
+    }
+}
+
+/* Two-column heroes between 901px and 1050px: scale type and cards to the narrower column */
+@media (min-width: 901px) and (max-width: 1050px) {
+    .hero-title {
+        font-size: clamp(3.4rem, 8vw, 5.6rem);
+    }
+
+    .call-facts {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .call-fact {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.7rem 0.8rem;
+    }
+
+    .cf-value {
+        font-size: 0.98rem;
     }
 }

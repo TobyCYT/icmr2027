@@ -639,7 +639,7 @@ function onIntroDone() {
   introHasRun = true;
   if (!canAnimate) return;
 
-  const heroItems = Array.from(document.querySelectorAll("[data-hero], .hero-page .banner-text"))
+  const heroItems = Array.from(document.querySelectorAll("[data-hero], .hero-page .banner-text, .call-illo-wrap"))
     .filter((el) => !el.hidden);
   revealGroup(heroItems, { y: 36, delay: 120, step: 110, duration: 1000 });
 
@@ -678,8 +678,10 @@ const fmtLocal = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "nu
 const prettyTitle = (t) => t.replace(/\s+Deadline$/i, "").replace(/\s*\(.*\)$/, "");
 
 function initDeadlines() {
-  const onDatesPage = document.querySelector(".dates-table");
-  if (onDatesPage) markDateRows();
+  if (document.querySelector(".dates-table")) {
+    initCallFacts(); // before markDateRows, which appends badges to the row labels
+    markDateRows();
+  }
 
   const card = document.getElementById("next-deadline");
   const trackCards = document.querySelectorAll(".track-card[data-deadline]");
@@ -808,12 +810,11 @@ function startCountdown(card, deadlines) {
   }
 }
 
-// Dates tables: mark passed rows and highlight what's next, as a timeline
-function markDateRows() {
-  const now = new Date();
+// Reads every dated row of the page's .dates-table(s).
+// AoE calendar buttons give the exact date; otherwise the cell text is parsed.
+function readDateRows() {
   const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
   const rows = [];
-
   document.querySelectorAll(".dates-table tr").forEach((tr) => {
     const td = tr.querySelector("td");
     const th = tr.querySelector("th");
@@ -826,9 +827,20 @@ function markDateRows() {
       if (!m || !(m[2].toLowerCase() in MONTHS)) return;
       iso = `${m[3]}-${pad2(MONTHS[m[2].toLowerCase()] + 1)}-${pad2(m[1])}`;
     }
-    rows.push({ tr, th, iso, due: aoeDeadline(iso) });
+    rows.push({ tr, th, label: th.textContent.trim(), iso, due: aoeDeadline(iso), isDeadline: !!btn });
   });
+  return rows;
+}
 
+const daysLeftText = (due, now) => {
+  const days = Math.floor((due - now) / 86400000);
+  return days < 1 ? "under a day left" : `${days} day${days === 1 ? "" : "s"} left`;
+};
+
+// Dates tables: mark passed rows and highlight what's next, as a timeline
+function markDateRows() {
+  const now = new Date();
+  const rows = readDateRows();
   const upcoming = rows.filter((r) => r.due > now).sort((a, b) => a.due - b.due);
   const nextIso = upcoming.length ? upcoming[0].iso : null;
 
@@ -840,8 +852,7 @@ function markDateRows() {
     } else if (r.iso === nextIso) {
       r.tr.classList.add("is-next");
       // Floor, to agree with the homepage countdown's "days" figure
-      const days = Math.floor((r.due - now) / 86400000);
-      badge = days < 1 ? "Next · under a day left" : `Next · ${days} day${days === 1 ? "" : "s"} left`;
+      badge = "Next · " + daysLeftText(r.due, now);
     }
     if (badge) {
       const span = document.createElement("span");
@@ -850,6 +861,54 @@ function markDateRows() {
       r.th.appendChild(span);
     }
   });
+}
+
+// Call pages: key-date chips in the banner, built from the page's own table
+function initCallFacts() {
+  // Narrow screens: make sure the current track's tab is visible in the scrollable strip
+  const tabs = document.querySelector(".call-tabs .container");
+  const currentTab = tabs && tabs.querySelector('[aria-current="page"]');
+  if (currentTab && tabs.scrollWidth > tabs.clientWidth) {
+    const tabBox = currentTab.getBoundingClientRect();
+    const stripBox = tabs.getBoundingClientRect();
+    tabs.scrollLeft += tabBox.left - stripBox.left - (stripBox.width - tabBox.width) / 2;
+  }
+
+  const list = document.querySelector(".call-facts");
+  if (!list) return;
+  const now = new Date();
+  const rows = readDateRows();
+  const deadline = rows.find((r) => r.isDeadline);
+  const facts = [];
+
+  if (deadline) {
+    const closed = deadline.due <= now;
+    facts.push({
+      label: "Submission deadline",
+      value: fmtDay.format(new Date(deadline.iso + "T00:00:00Z")),
+      meta: closed ? "Closed" : "23:59 AoE · " + daysLeftText(deadline.due, now),
+      cls: closed ? "is-past" : "is-primary",
+    });
+  }
+  rows
+    .filter((r) => r !== deadline && /notification/i.test(r.label))
+    .slice(0, 1)
+    .forEach((r) => facts.push({ label: "Notification", value: fmtDay.format(new Date(r.iso + "T00:00:00Z")) }));
+  facts.push({ label: "Conference", value: "7–10 Jun 2027", meta: "Singapore" });
+
+  facts.forEach((f) => {
+    const li = document.createElement("li");
+    li.className = "call-fact" + (f.cls ? " " + f.cls : "");
+    [["cf-label", f.label], ["cf-value", f.value], ["cf-meta", f.meta]].forEach(([cls, text]) => {
+      if (!text) return;
+      const span = document.createElement("span");
+      span.className = cls;
+      span.textContent = text;
+      li.appendChild(span);
+    });
+    list.appendChild(li);
+  });
+  list.hidden = false;
 }
 
 function pad2(n) {
