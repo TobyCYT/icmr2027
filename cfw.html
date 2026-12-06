@@ -5,6 +5,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICMR 2027 – Call for Workshop Proposals | Singapore</title>
+    <meta name="description" content="Call for workshop proposals at ACM ICMR 2027 in Singapore." />
+    <meta name="theme-color" content="#ed2939" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ACM ICMR 2027" />
+    <meta property="og:title" content="ICMR 2027 – Call for Workshop Proposals | Singapore" />
+    <meta property="og:description" content="Call for workshop proposals at ACM ICMR 2027 in Singapore." />
+    <meta property="og:url" content="https://www.icmr2027.org/cfw" />
+    <meta property="og:image" content="https://www.icmr2027.org/media/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+        /* Enable entrance animations before first paint (skipped for reduced motion).
+           If script.js never runs, the failsafe removes the class so content stays visible. */
+        (function (d) {
+            try {
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim");
+                if (sessionStorage.getItem("icmr-intro-seen")) d.classList.add("skip-intro");
+            } catch (e) {}
+            setTimeout(function () { if (!window.__icmrReady) d.classList.remove("anim"); }, 2500);
+        })(document.documentElement);
+    </script>
     <link rel="icon" type="image/svg+xml" href="media/icmr27-logo.svg" />
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,11 +34,11 @@
         <div class="container nav-container">
             <a href="/" class="navbar-brand"><img src="media/icmr27-logo.svg" alt="ICMR 2027 Logo"
                     class="navbar-logo" />ICMR 2027</a>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
@@ -37,7 +57,7 @@
                         <li><a href="cfgc">Grand Challenge Proposals</a></li>
                     </ul>
                 </li>
-                <li><a href="cfs">Call for Sponsorship</a></li>
+                <li><a href="cfs">Sponsorship</a></li>
                 <li><a href="date">Dates</a></li>
                 <li><a href="attending">Attending</a></li>
                 <li><a href="organization">Organization</a></li>
@@ -45,17 +65,29 @@
         </div>
     </nav>
 
-    <section class="hero-banner">
+    <section class="hero-banner hero-page call-hero">
         <div id="video-container">
-            <img class="bg-video" src="media/cfc.jpg" alt="Call for Workshops banner" />
             <div class="video-overlay"></div>
         </div>
+        <div class="call-illo-wrap illo-workshops"><svg class="call-illo" viewBox="0 0 560 440" role="img" aria-label="Participants around a workshop table exchanging ideas" xmlns="http://www.w3.org/2000/svg"><circle class="ln fl" cx="280" cy="224" r="88"/><rect class="ln mut" x="246" y="200" width="40" height="30" rx="3" transform="rotate(-12 280 224)"/><rect class="ln mut" x="284" y="226" width="36" height="26" rx="3" transform="rotate(16 280 224)"/><path class="w-link" style="--d:0.0s" d="M280.0 92.0L337.3 342.9"/><path class="w-link" style="--d:1.1s" d="M383.2 141.7L151.3 253.4"/><path class="w-link" style="--d:2.2s" d="M408.7 253.4L176.8 141.7"/><path class="w-link" style="--d:3.3s" d="M222.7 342.9L280.0 92.0"/><g transform="rotate(0.0 280.0 92.0)"><path class="ln fl" d="M254.0 88.0q26-30 52 0"/><circle class="ln fl w-head-ac" cx="280.0" cy="98.0" r="15"/></g><g transform="rotate(51.4 383.2 141.7)"><path class="ln fl" d="M357.2 137.7q26-30 52 0"/><circle class="ln fl" cx="383.2" cy="147.7" r="15"/></g><g transform="rotate(102.9 408.7 253.4)"><path class="ln fl" d="M382.7 249.4q26-30 52 0"/><circle class="ln fl" cx="408.7" cy="259.4" r="15"/></g><g transform="rotate(154.3 337.3 342.9)"><path class="ln fl" d="M311.3 338.9q26-30 52 0"/><circle class="ln fl w-head-ac" cx="337.3" cy="348.9" r="15"/></g><g transform="rotate(205.7 222.7 342.9)"><path class="ln fl" d="M196.7 338.9q26-30 52 0"/><circle class="ln fl" cx="222.7" cy="348.9" r="15"/></g><g transform="rotate(257.1 151.3 253.4)"><path class="ln fl" d="M125.3 249.4q26-30 52 0"/><circle class="ln fl" cx="151.3" cy="259.4" r="15"/></g><g transform="rotate(308.6 176.8 141.7)"><path class="ln fl" d="M150.8 137.7q26-30 52 0"/><circle class="ln fl" cx="176.8" cy="147.7" r="15"/></g><g class="w-bubble" style="--d:0.0s" transform="translate(280.0 32.0)"><rect class="bub" x="-30" y="-17" width="60" height="34" rx="11"/><path class="bub" d="M-6 15l-4 10 14-10"/><circle class="dot" cx="-11" cy="0" r="3.5"/><circle class="dot" cx="0" cy="0" r="3.5"/><circle class="dot" cx="11" cy="0" r="3.5"/></g><g class="w-bubble" style="--d:1.6s" transform="translate(471.1 266.7)"><rect class="bub" x="-30" y="-17" width="60" height="34" rx="11"/><path class="bub" d="M-6 -15l-4 -10 14 10"/><circle class="dot" cx="-11" cy="0" r="3.5"/><circle class="dot" cx="0" cy="0" r="3.5"/><circle class="dot" cx="11" cy="0" r="3.5"/></g><g class="w-bubble" style="--d:3.2s" transform="translate(195.0 397.0)"><rect class="bub" x="-30" y="-17" width="60" height="34" rx="11"/><path class="bub" d="M-6 -15l-4 -10 14 10"/><circle class="dot" cx="-11" cy="0" r="3.5"/><circle class="dot" cx="0" cy="0" r="3.5"/><circle class="dot" cx="11" cy="0" r="3.5"/></g><g class="w-bubble" style="--d:4.8s" transform="translate(88.9 266.7)"><rect class="bub" x="-30" y="-17" width="60" height="34" rx="11"/><path class="bub" d="M-6 -15l-4 -10 14 10"/><circle class="dot" cx="-11" cy="0" r="3.5"/><circle class="dot" cx="0" cy="0" r="3.5"/><circle class="dot" cx="11" cy="0" r="3.5"/></g></svg></div>
 
         <div class="container">
-            <div class="banner-text">
+            <div class="banner-text call-hero-text">
+                <p class="call-kicker"><span>Call for Proposals</span><span class="call-kicker-sep" aria-hidden="true">/</span><span>Workshops</span></p>
                 <h2>Call for Workshop Proposals</h2>
+                <p class="call-lede">Workshops that address innovative research in multimedia retrieval, held alongside the main conference.</p>
+                <!-- Key dates: built by script.js from this page's .dates-table -->
+                <ul class="call-facts" hidden></ul>
             </div>
         </div>
+
+        <nav class="call-tabs" aria-label="Call for Proposals tracks">
+            <div class="container">
+                <a href="cfw" aria-current="page">Workshops</a>
+                <a href="cft">Tutorials</a>
+                <a href="cfgc">Grand Challenges</a>
+            </div>
+        </nav>
     </section>
 
     <div class="page-section">
@@ -342,13 +374,10 @@
             <div class="footer-bottom">
                 <p class="cmt-acknowledgment">The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p>
                 <p>&copy; 2027 ICMR Conference. All rights reserved.</p>
-                <p>
-                    <a href="#privacy">Privacy Policy</a> |
-                    <a href="#cookie">Cookie Policy</a>
-                </p>
             </div>
         </div>
     </footer>
+    <script src="vendor/anime.min.js"></script>
     <script src="script.js"></script>
 </body>
 

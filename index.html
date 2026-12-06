@@ -5,35 +5,65 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICMR 2027 – Home | Singapore</title>
+    <meta name="description" content="ACM ICMR 2027, the 17th ACM International Conference on Multimedia Retrieval, June 7-10, 2027 in Singapore. Calls for papers, proposals, important dates and organization." />
+    <meta name="theme-color" content="#ed2939" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ACM ICMR 2027" />
+    <meta property="og:title" content="ICMR 2027 – Home | Singapore" />
+    <meta property="og:description" content="ACM ICMR 2027, the 17th ACM International Conference on Multimedia Retrieval, June 7-10, 2027 in Singapore. Calls for papers, proposals, important dates and organization." />
+    <meta property="og:url" content="https://www.icmr2027.org/" />
+    <meta property="og:image" content="https://www.icmr2027.org/media/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+        /* Enable entrance animations before first paint (skipped for reduced motion).
+           If script.js never runs, the failsafe removes the class so content stays visible. */
+        (function (d) {
+            try {
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim");
+                if (sessionStorage.getItem("icmr-intro-seen")) d.classList.add("skip-intro");
+            } catch (e) {}
+            setTimeout(function () { if (!window.__icmrReady) d.classList.remove("anim"); }, 2500);
+        })(document.documentElement);
+    </script>
     <link rel="icon" type="image/svg+xml" href="media/icmr27-logo.svg" />
     <link rel="preload" href="media/merlion-logo.svg" as="image" />
-    <link rel="preload" href="media/sigmm.png" as="image" />
-    <link rel="preload" href="media/smu-scis.png" as="image" />
-    <link rel="preload" href="media/smu-scis-bw.png" as="image" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <div id="loading-screen">
-        <video id="bg-video" autoplay muted playsinline>
-            <source src="media/loading-video.mp4" type="video/mp4" />
-        </video>
+    <!-- Intro curtain: shown once per browser session. The video source is attached by the
+         inline script below only when the curtain is actually shown, so repeat visits skip the download. -->
+    <div id="loading-screen" aria-hidden="true">
+        <video id="bg-video" muted playsinline loop preload="none"></video>
         <div class="video-overlay"></div>
         <div class="loading-content">
-            <h1>ICMR 2027</h1>
-            <h1>SINGAPORE</h1>
+            <p class="loading-title">ICMR 2027</p>
+            <p class="loading-subtitle">Singapore</p>
+            <div class="loading-bar"><span id="loading-bar-fill"></span></div>
             <p id="loading-percentage">0%</p>
         </div>
     </div>
+    <script>
+        (function () {
+            var screen = document.getElementById("loading-screen");
+            if (document.documentElement.classList.contains("skip-intro")) {
+                screen.parentNode.removeChild(screen);
+                return;
+            }
+            var v = document.getElementById("bg-video");
+            v.src = "media/loading-video.mp4";
+            v.play().catch(function () {});
+        })();
+    </script>
 
     <nav class="navbar">
         <div class="container nav-container">
             <a href="/" class="navbar-brand"><img src="media/icmr27-logo.svg" alt="ICMR 2027 Logo" class="navbar-logo" />ICMR 2027</a>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
@@ -52,7 +82,7 @@
                         <li><a href="cfgc">Grand Challenge Proposals</a></li>
                     </ul>
                 </li>
-                <li><a href="cfs">Call for Sponsorship</a></li>
+                <li><a href="cfs">Sponsorship</a></li>
                 <li><a href="date">Dates</a></li>
                 <li><a href="attending">Attending</a></li>
                 <li><a href="organization">Organization</a></li>
@@ -60,23 +90,29 @@
         </div>
     </nav>
 
-    <section class="hero-banner">
+    <section class="hero-banner hero-home">
         <div id="video-container">
             <video id="vid1" class="bg-video" autoplay muted playsinline loop></video>
             <video id="vid2" class="bg-video" muted playsinline style="opacity: 0"></video>
         </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="container">
-            <div class="banner-text">
-                <h2>
-                    17th ACM International Conference on Multimedia
-                    Retrieval
-                </h2>
-                <br />
-                <p>ICMR 2027</p>
-                <p>June 7-10, 2027</p>
-                <p>Singapore</p>
-                <div class="hero-social-links" aria-label="Official Social Media">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <p class="hero-eyebrow" data-hero>17th ACM International Conference on Multimedia Retrieval</p>
+                <h1 class="hero-title" data-hero>ICMR <span>2027</span></h1>
+                <p class="hero-meta" data-hero>
+                    <span>June 7&ndash;10, 2027</span>
+                    <span class="hero-meta-sep" aria-hidden="true"></span>
+                    <span>Singapore</span>
+                </p>
+                <div class="hero-actions" data-hero>
+                    <a href="cfc" class="btn btn-primary">Call for Papers
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                    </a>
+                    <a href="date" class="btn btn-ghost">Important Dates</a>
+                </div>
+                <div class="hero-social-links" data-hero aria-label="Official Social Media">
                     <a href="https://x.com/acmicmr2027" target="_blank" rel="noopener noreferrer" aria-label="ACM ICMR 2027 on X" class="hero-social-pill">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         <span>X</span>
@@ -91,10 +127,26 @@
                     </a>
                 </div>
             </div>
+
+            <!-- Filled in by script.js from the deadlines listed on the Dates page -->
+            <aside class="deadline-card" id="next-deadline" data-hero hidden aria-live="polite">
+                <p class="deadline-label"><span class="pulse-dot" aria-hidden="true"></span>Next deadline</p>
+                <h2 class="deadline-name" id="nd-name"></h2>
+                <p class="deadline-date" id="nd-date"></p>
+                <div class="countdown" role="timer">
+                    <div class="cd-unit"><span class="cd-num" id="nd-days">0</span><span class="cd-lbl">days</span></div>
+                    <div class="cd-unit"><span class="cd-num" id="nd-hours">00</span><span class="cd-lbl">hours</span></div>
+                    <div class="cd-unit"><span class="cd-num" id="nd-mins">00</span><span class="cd-lbl">mins</span></div>
+                    <div class="cd-unit"><span class="cd-num" id="nd-secs">00</span><span class="cd-lbl">secs</span></div>
+                </div>
+                <a href="date" class="deadline-link">All important dates &rarr;</a>
+            </aside>
         </div>
+
+        <a href="#welcome" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
     </section>
 
-    <div class="page-section">
+    <div class="page-section welcome-section" id="welcome">
         <div class="container">
             <div class="section-layout">
                 <div class="section-body">
@@ -126,6 +178,61 @@
         </div>
     </div>
 
+    <section class="tracks-section">
+        <div class="container">
+            <div class="bracket-heading">
+                <div class="header-content">
+                    <h2>Get Involved</h2>
+                </div>
+            </div>
+            <!-- Due dates are the static fallback; script.js refreshes them from date.html (matched by data-deadline = row title). -->
+            <div class="track-grid">
+                <a href="cfc" class="track-card" data-deadline="Regular Papers (Full & Short)">
+                    <span class="track-kind">Paper</span>
+                    <h3>Regular Papers</h3>
+                    <p>Full and short papers presenting original research in multimedia retrieval.</p>
+                    <span class="track-due"><span class="track-due-label">Due</span> <span class="track-due-date">31 Jan 2027</span></span>
+                    <svg class="track-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+                <a href="cfbni" class="track-card" data-deadline="Brave New Ideas">
+                    <span class="track-kind">Paper</span>
+                    <h3>Brave New Ideas</h3>
+                    <p>Visionary, high-risk ideas that could open new directions for the field.</p>
+                    <span class="track-due"><span class="track-due-label">Due</span> <span class="track-due-date">31 Jan 2027</span></span>
+                    <svg class="track-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+                <a href="cfd" class="track-card" data-deadline="Demonstration">
+                    <span class="track-kind">Paper</span>
+                    <h3>Demonstrations</h3>
+                    <p>Working systems and prototypes shown live to the community.</p>
+                    <span class="track-due"><span class="track-due-label">Due</span> <span class="track-due-date">13 Feb 2027</span></span>
+                    <svg class="track-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+                <a href="cfw" class="track-card" data-deadline="Workshop Proposals">
+                    <span class="track-kind">Proposal</span>
+                    <h3>Workshops</h3>
+                    <p>Proposals for focused workshops held alongside the main conference.</p>
+                    <span class="track-due"><span class="track-due-label">Due</span> <span class="track-due-date">15 Dec 2026</span></span>
+                    <svg class="track-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+                <a href="cft" class="track-card" data-deadline="Tutorial Proposals">
+                    <span class="track-kind">Proposal</span>
+                    <h3>Tutorials</h3>
+                    <p>Proposals for tutorials on established or emerging topics.</p>
+                    <span class="track-due"><span class="track-due-label">Due</span> <span class="track-due-date">15 Jan 2027</span></span>
+                    <svg class="track-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+                <a href="cfgc" class="track-card" data-deadline="Grand Challenge Proposal Deadline">
+                    <span class="track-kind">Proposal</span>
+                    <h3>Grand Challenges</h3>
+                    <p>Proposals for benchmark challenges on open multimedia problems.</p>
+                    <span class="track-due"><span class="track-due-label">Due</span> <span class="track-due-date">15 Dec 2026</span></span>
+                    <svg class="track-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section class="news-section">
         <div class="container">
             <div class="bracket-heading">
@@ -143,7 +250,7 @@
                     </div>
                     <div class="news-content">
                         <h3>
-                            <a href="#cfc">Call for Contribution Now Open!</a>
+                            <a href="cfc">Call for Contribution Now Open!</a>
                         </h3>
                         <p>
                             Check out our call for contribution for more
@@ -159,9 +266,7 @@
                         <span class="year">2026</span>
                     </div>
                     <div class="news-content">
-                        <h3>
-                            <a href="#website">ICMR 2027 Website is Live</a>
-                        </h3>
+                        <h3>ICMR 2027 Website is Live</h3>
                         <p>
                             Welcome to the official website for the 17th ACM
                             International Conference on Multimedia Retrieval
@@ -242,13 +347,10 @@
             <div class="footer-bottom">
                 <p class="cmt-acknowledgment">The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p>
                 <p>&copy; 2027 ICMR Conference. All rights reserved.</p>
-                <p>
-                    <a href="#privacy">Privacy Policy</a> |
-                    <a href="#cookie">Cookie Policy</a>
-                </p>
             </div>
         </div>
     </footer>
+    <script src="vendor/anime.min.js"></script>
     <script src="script.js"></script>
 </body>
 
