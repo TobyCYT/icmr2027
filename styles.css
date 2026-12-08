@@ -2768,6 +2768,13 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
     opacity: 0.7;
 }
 
+.call-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+}
+
 .cf-label {
     font-size: 0.68rem;
     font-weight: 700;
