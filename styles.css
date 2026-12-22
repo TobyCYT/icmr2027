@@ -1315,6 +1315,10 @@ a:focus-visible .partner-logo-smu img.logo-bw {
     font-weight: 700;
 }
 
+.footer-col h2::before {
+    display: none;
+}
+
 .footer-col p {
     margin-bottom: 0.5rem;
     color: #cccccc;
