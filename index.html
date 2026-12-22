@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICMR 2027 – Home | Singapore</title>
     <meta name="description" content="ACM ICMR 2027, the 17th ACM International Conference on Multimedia Retrieval, June 7-10, 2027 in Singapore. Calls for papers, proposals, important dates and organization." />
-    <meta name="theme-color" content="#ed2939" />
+    <meta name="theme-color" content="#d11f30" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ACM ICMR 2027" />
     <meta property="og:title" content="ICMR 2027 – Home | Singapore" />
@@ -31,6 +31,7 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Intro curtain: shown once per browser session. The video source is attached by the
          inline script below only when the curtain is actually shown, so repeat visits skip the download. -->
     <div id="loading-screen" aria-hidden="true">
@@ -56,7 +57,7 @@
         })();
     </script>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="container nav-container">
             <a href="/" class="navbar-brand"><img src="media/icmr27-logo.svg" alt="ICMR 2027 Logo" class="navbar-logo" />ICMR 2027</a>
             <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -67,7 +68,7 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropdown-toggle">Call for Papers <span class="caret">▾</span></a>
+                    <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Call for Papers <span class="caret" aria-hidden="true">▾</span></button>
                     <ul class="dropdown-menu">
                         <li><a href="cfc">Regular Papers</a></li>
                         <li><a href="cfbni">Brave New Ideas</a></li>
@@ -75,7 +76,7 @@
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropdown-toggle">Call for Proposals <span class="caret">▾</span></a>
+                    <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Call for Proposals <span class="caret" aria-hidden="true">▾</span></button>
                     <ul class="dropdown-menu">
                         <li><a href="cfw">Workshop Proposals</a></li>
                         <li><a href="cft">Tutorial Proposals</a></li>
@@ -90,10 +91,11 @@
         </div>
     </nav>
 
-    <section class="hero-banner hero-home">
+    <main id="main-content">
+<section class="hero-banner hero-home">
         <div id="video-container">
-            <video id="vid1" class="bg-video" autoplay muted playsinline loop></video>
-            <video id="vid2" class="bg-video" muted playsinline style="opacity: 0"></video>
+            <video id="vid1" class="bg-video" autoplay muted playsinline loop aria-hidden="true"></video>
+            <video id="vid2" class="bg-video" muted playsinline style="opacity: 0" aria-hidden="true"></video>
         </div>
         <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -130,7 +132,7 @@
             </div>
 
             <!-- Filled in by script.js from the deadlines listed on the Dates page -->
-            <aside class="deadline-card" id="next-deadline" data-hero hidden aria-live="polite">
+            <aside class="deadline-card" id="next-deadline" data-hero hidden>
                 <p class="deadline-label"><span class="pulse-dot" aria-hidden="true"></span>Next deadline</p>
                 <h2 class="deadline-name" id="nd-name"></h2>
                 <p class="deadline-date" id="nd-date"></p>
@@ -145,6 +147,7 @@
         </div>
 
         <a href="#welcome" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
+        <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-pressed="false" aria-label="Pause background video">Pause video</button>
     </section>
 
     <div class="page-section welcome-section" id="welcome">
@@ -171,7 +174,7 @@
                     </p>
                 </div>
                 <div class="section-video">
-                    <video id="intro-loop-video" autoplay muted playsinline>
+                    <video id="intro-loop-video" autoplay muted playsinline aria-hidden="true">
                         <source src="media/animated-logo.mp4" type="video/mp4" />
                     </video>
                 </div>
@@ -311,12 +314,13 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col details-col">
-                    <h4>ICMR 2027</h4>
+                    <h2>ICMR 2027</h2>
                     <p>International Conference on Multimedia Retrieval</p>
                     <p>June 7-10, 2027</p>
                     <p>Singapore</p>
@@ -327,7 +331,7 @@
                         />-->
                 </div>
                 <div class="footer-col social-col">
-                    <h4>Follow Us</h4>
+                    <h2>Follow Us</h2>
                     <div class="footer-social-links">
                         <a href="https://x.com/acmicmr2027" target="_blank" rel="noopener noreferrer" aria-label="ACM ICMR 2027 on X" class="social-link">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -343,6 +347,14 @@
                         </a>
                     </div>
                 </div>
+                <div class="footer-col info-col">
+                    <h2>Information</h2>
+                    <ul>
+                        <li><a href="accessibility">Accessibility Statement</a></li>
+                        <li><a href="privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
             </div>
 
             <div class="footer-bottom">

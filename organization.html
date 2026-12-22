@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICMR 2027 – Organization | Singapore</title>
     <meta name="description" content="Organizing committee and track chairs of ACM ICMR 2027 in Singapore." />
-    <meta name="theme-color" content="#ed2939" />
+    <meta name="theme-color" content="#d11f30" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ACM ICMR 2027" />
     <meta property="og:title" content="ICMR 2027 – Organization | Singapore" />
@@ -30,7 +30,8 @@
 </head>
 
 <body>
-    <nav class="navbar">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav class="navbar" aria-label="Main navigation">
         <div class="container nav-container">
             <a href="/" class="navbar-brand"><img src="media/icmr27-logo.svg" alt="ICMR 2027 Logo"
                     class="navbar-logo" />ICMR 2027</a>
@@ -42,7 +43,7 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropdown-toggle">Call for Papers <span class="caret">▾</span></a>
+                    <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Call for Papers <span class="caret" aria-hidden="true">▾</span></button>
                     <ul class="dropdown-menu">
                         <li><a href="cfc">Regular Papers</a></li>
                         <li><a href="cfbni">Brave New Ideas</a></li>
@@ -50,7 +51,7 @@
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropdown-toggle">Call for Proposals <span class="caret">▾</span></a>
+                    <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Call for Proposals <span class="caret" aria-hidden="true">▾</span></button>
                     <ul class="dropdown-menu">
                         <li><a href="cfw">Workshop Proposals</a></li>
                         <li><a href="cft">Tutorial Proposals</a></li>
@@ -65,7 +66,8 @@
         </div>
     </nav>
 
-    <section class="hero-banner hero-page">
+    <main id="main-content">
+<section class="hero-banner hero-page">
         <div id="video-container">
             <img class="bg-video" src="media/organization.jpg" alt="Organization banner" />
             <div class="video-overlay"></div>
@@ -73,7 +75,7 @@
 
         <div class="container">
             <div class="banner-text">
-                <h2>Organization</h2>
+                <h1>Organization</h1>
                 <br>
                 <p style="font-size: 18px;">Conference committee and contact information</p>
             </div>
@@ -682,11 +684,12 @@
             </div>
         </div>
     </div>
+    </main>
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col details-col">
-                    <h4>ICMR 2027</h4>
+                    <h2>ICMR 2027</h2>
                     <p>International Conference on Multimedia Retrieval</p>
                     <p>June 7-10, 2027</p>
                     <p>Singapore</p>
@@ -697,7 +700,7 @@
                         />-->
                 </div>
                 <div class="footer-col social-col">
-                    <h4>Follow Us</h4>
+                    <h2>Follow Us</h2>
                     <div class="footer-social-links">
                         <a href="https://x.com/acmicmr2027" target="_blank" rel="noopener noreferrer" aria-label="ACM ICMR 2027 on X" class="social-link">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -713,6 +716,14 @@
                         </a>
                     </div>
                 </div>
+                <div class="footer-col info-col">
+                    <h2>Information</h2>
+                    <ul>
+                        <li><a href="accessibility">Accessibility Statement</a></li>
+                        <li><a href="privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
             </div>
 
             <div class="footer-bottom">

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ICMR 2027 – Important Dates | Singapore</title>
     <meta name="description" content="Important dates and submission deadlines (AoE) for ACM ICMR 2027 in Singapore, with add-to-calendar links." />
-    <meta name="theme-color" content="#ed2939" />
+    <meta name="theme-color" content="#d11f30" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ACM ICMR 2027" />
     <meta property="og:title" content="ICMR 2027 – Important Dates | Singapore" />
@@ -30,7 +30,8 @@
 </head>
 
 <body>
-    <nav class="navbar">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav class="navbar" aria-label="Main navigation">
         <div class="container nav-container">
             <a href="/" class="navbar-brand"><img src="media/icmr27-logo.svg" alt="ICMR 2027 Logo"
                     class="navbar-logo" />ICMR 2027</a>
@@ -42,7 +43,7 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropdown-toggle">Call for Papers <span class="caret">▾</span></a>
+                    <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Call for Papers <span class="caret" aria-hidden="true">▾</span></button>
                     <ul class="dropdown-menu">
                         <li><a href="cfc">Regular Papers</a></li>
                         <li><a href="cfbni">Brave New Ideas</a></li>
@@ -50,7 +51,7 @@
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="javascript:void(0)" class="dropdown-toggle">Call for Proposals <span class="caret">▾</span></a>
+                    <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Call for Proposals <span class="caret" aria-hidden="true">▾</span></button>
                     <ul class="dropdown-menu">
                         <li><a href="cfw">Workshop Proposals</a></li>
                         <li><a href="cft">Tutorial Proposals</a></li>
@@ -65,7 +66,8 @@
         </div>
     </nav>
 
-    <section class="hero-banner hero-page">
+    <main id="main-content">
+<section class="hero-banner hero-page">
         <div id="video-container">
             <img class="bg-video" src="media/date.jpg" alt="Important Dates banner" />
             <div class="video-overlay"></div>
@@ -73,7 +75,7 @@
 
         <div class="container">
             <div class="banner-text">
-                <h2>Important Dates</h2>
+                <h1>Important Dates</h1>
             </div>
         </div>
     </section>
@@ -94,18 +96,18 @@
                     <table class="dates-table">
                         <tbody>
                             <tr>
-                                <th>Workshop Proposals</th>
+                                <th scope="row">Workshop Proposals</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>15 Dec 2026</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn" data-title="ICMR 2027: Workshop Proposals Due"
+                                            <button type="button" class="cal-btn" data-title="ICMR 2027: Workshop Proposals Due"
                                                 data-start="2026-12-15" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -119,19 +121,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Grand Challenge Proposal Deadline</th>
+                                <th scope="row">Grand Challenge Proposal Deadline</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>15 Dec 2026</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Grand Challenge Proposal Deadline"
                                                 data-start="2026-12-15" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -145,19 +147,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Reproducibility Paper Submission</th>
+                                <th scope="row">Reproducibility Paper Submission</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>22 Dec 2026</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Reproducibility Paper Submission"
                                                 data-start="2026-12-22" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -171,19 +173,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Tutorial Proposals</th>
+                                <th scope="row">Tutorial Proposals</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>15 Jan 2027</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Tutorial Proposals Due"
                                                 data-start="2027-01-15" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -197,19 +199,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Regular Papers (Full & Short)</th>
+                                <th scope="row">Regular Papers (Full & Short)</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>31 Jan 2027</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Regular Papers Submission Deadline"
                                                 data-start="2027-01-31" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -223,19 +225,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Brave New Ideas</th>
+                                <th scope="row">Brave New Ideas</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>31 Jan 2027</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Brave New Ideas Deadline"
                                                 data-start="2027-01-31" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -249,19 +251,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Demonstration</th>
+                                <th scope="row">Demonstration</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>13 Feb 2027</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Demonstration Deadline"
                                                 data-start="2027-02-13" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -275,19 +277,19 @@
                                 </td>
                             </tr>
                             <tr>
-                                <th>Doctoral Symposium</th>
+                                <th scope="row">Doctoral Symposium</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>01 Mar 2027</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Doctoral Symposium Deadline"
                                                 data-start="2027-03-01" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -319,35 +321,35 @@
                     <table class="dates-table">
                         <tbody>
                             <tr>
-                                <th>Workshop Proposal Notification</th>
+                                <th scope="row">Workshop Proposal Notification</th>
                                 <td>02 Jan 2027</td>
                             </tr>
                             <tr>
-                                <th>Grand Challenge Proposal Notification</th>
+                                <th scope="row">Grand Challenge Proposal Notification</th>
                                 <td>02 Jan 2027</td>
                             </tr>
                             <tr>
-                                <th>Tutorial Proposal Notification</th>
+                                <th scope="row">Tutorial Proposal Notification</th>
                                 <td>31 Jan 2027</td>
                             </tr>
                             <tr>
-                                <th>Notification of Acceptance (Regular Papers, Brave New Ideas, Demonstrations, Doctoral Symposium)</th>
+                                <th scope="row">Notification of Acceptance (Regular Papers, Brave New Ideas, Demonstrations, Doctoral Symposium)</th>
                                 <td>01 Apr 2027</td>
                             </tr>
                             <tr>
-                                <th>Camera-Ready & Author Registration</th>
+                                <th scope="row">Camera-Ready & Author Registration</th>
                                 <td>
                                     <div class="date-cell">
                                         <span>10 Apr 2027</span>
                                         <div class="cal-dropdown">
-                                            <button class="cal-btn"
+                                            <button type="button" class="cal-btn"
                                                 data-title="ICMR 2027: Camera-Ready & Author Registration"
                                                 data-start="2027-04-10" data-type="aoe">
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                                                     <path
                                                         d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z" />
                                                 </svg>
-                                                Add to Calendar <span class="caret">▾</span>
+                                                Add to Calendar <span class="caret" aria-hidden="true">▾</span>
                                             </button>
                                             <div class="cal-menu">
                                                 <a href="#" class="cal-gcal" target="_blank" rel="noopener">🌐 Google
@@ -379,7 +381,7 @@
                     <table class="dates-table">
                         <tbody>
                             <tr>
-                                <th>ICMR 2027 Main Conference</th>
+                                <th scope="row">ICMR 2027 Main Conference</th>
                                 <td><strong>07-10 Jun 2027</strong></td>
                             </tr>
                         </tbody>
@@ -388,12 +390,13 @@
             </div>
         </div>
     </div>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col details-col">
-                    <h4>ICMR 2027</h4>
+                    <h2>ICMR 2027</h2>
                     <p>International Conference on Multimedia Retrieval</p>
                     <p>Jun 7-10, 2027</p>
                     <p>Singapore</p>
@@ -404,7 +407,7 @@
                         />-->
                 </div>
                 <div class="footer-col social-col">
-                    <h4>Follow Us</h4>
+                    <h2>Follow Us</h2>
                     <div class="footer-social-links">
                         <a href="https://x.com/acmicmr2027" target="_blank" rel="noopener noreferrer" aria-label="ACM ICMR 2027 on X" class="social-link">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -420,6 +423,14 @@
                         </a>
                     </div>
                 </div>
+                <div class="footer-col info-col">
+                    <h2>Information</h2>
+                    <ul>
+                        <li><a href="accessibility">Accessibility Statement</a></li>
+                        <li><a href="privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
             </div>
 
             <div class="footer-bottom">

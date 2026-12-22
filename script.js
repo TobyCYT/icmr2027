@@ -196,6 +196,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize background video elements
   vid1 = document.getElementById("vid1");
   vid2 = document.getElementById("vid2");
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const videoToggle = document.getElementById("hero-video-toggle");
+  let bgVideoPaused = prefersReducedMotion;
+
+  const updateVideoToggle = () => {
+    if (!videoToggle) return;
+    videoToggle.setAttribute("aria-pressed", bgVideoPaused ? "true" : "false");
+    videoToggle.setAttribute("aria-label", bgVideoPaused ? "Play background video" : "Pause background video");
+    videoToggle.textContent = bgVideoPaused ? "Play video" : "Pause video";
+  };
 
   // --- Set the correct background video immediately (synchronous) ---
   if (vid1) {
@@ -208,29 +218,57 @@ document.addEventListener("DOMContentLoaded", () => {
     vid1.style.opacity = 1;
     isFirstLoad = false;
 
-    // Play as soon as enough data is buffered
-    const startPlayback = () => {
-      vid1.play().catch(() => {
-        // Autoplay blocked — retry on first user gesture
-        const resume = () => { vid1.play().catch(() => {}); };
-        document.addEventListener("click", resume, { once: true });
-        document.addEventListener("touchstart", resume, { once: true });
-        document.addEventListener("keydown", resume, { once: true });
-      });
-    };
-
-    if (vid1.readyState >= 2) {
-      startPlayback();
+    if (prefersReducedMotion) {
+      vid1.removeAttribute("autoplay");
+      vid1.pause();
     } else {
-      vid1.addEventListener("loadeddata", startPlayback, { once: true });
-      // Safety: try playing after a short delay even if loadeddata hasn't fired
-      setTimeout(startPlayback, 1500);
+      // Play as soon as enough data is buffered
+      const startPlayback = () => {
+        if (bgVideoPaused) return;
+        vid1.play().catch(() => {
+          // Autoplay blocked — retry on first user gesture
+          const resume = () => { if (!bgVideoPaused) vid1.play().catch(() => {}); };
+          document.addEventListener("click", resume, { once: true });
+          document.addEventListener("touchstart", resume, { once: true });
+          document.addEventListener("keydown", resume, { once: true });
+        });
+      };
+
+      if (vid1.readyState >= 2) {
+        startPlayback();
+      } else {
+        vid1.addEventListener("loadeddata", startPlayback, { once: true });
+        // Safety: try playing after a short delay even if loadeddata hasn't fired
+        setTimeout(startPlayback, 1500);
+      }
+    }
+
+    if (videoToggle) {
+      updateVideoToggle();
+      videoToggle.addEventListener("click", () => {
+        bgVideoPaused = !bgVideoPaused;
+        const introV = document.getElementById("intro-loop-video");
+        if (bgVideoPaused) {
+          vid1.pause();
+          if (vid2) vid2.pause();
+          if (introV) introV.pause();
+        } else {
+          const active = isVid1Active ? vid1 : (vid2 || vid1);
+          active.play().catch(() => {});
+          if (introV) introV.play().catch(() => {});
+        }
+        updateVideoToggle();
+      });
     }
   }
 
   // --- INTRO VIDEO FADE-LOOP ---
   const introVideo = document.getElementById("intro-loop-video");
   if (introVideo) {
+    if (prefersReducedMotion) {
+      introVideo.removeAttribute("autoplay");
+      introVideo.pause();
+    } else {
     introVideo.playbackRate = 0.75; // slow the logo animation to half speed
 
     const FADE_DURATION = 800; // ms — must match CSS transition duration
@@ -238,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let isFading = false;
 
     introVideo.addEventListener("timeupdate", () => {
-      if (!isFading && introVideo.duration > 0) {
+      if (!isFading && !bgVideoPaused && introVideo.duration > 0) {
         const remaining = introVideo.duration - introVideo.currentTime;
         if (remaining <= FADE_BEFORE_END) {
           isFading = true;
@@ -246,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           setTimeout(() => {
             introVideo.currentTime = 0;
-            attemptPlay(introVideo);
+            if (!bgVideoPaused) attemptPlay(introVideo);
             // Double rAF ensures the first frame is painted before fade-in
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
@@ -261,6 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Kick off playback (will queue a retry on first gesture if blocked)
     attemptPlay(introVideo);
+    }
   }
 
   // --- HAMBURGER MENU & BACKDROP OVERLAY LOGIC ---
@@ -334,6 +373,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Handle Dropdown Toggle Click (mobile & click toggle)
+    const closeDropdowns = () => {
+      navLinks.querySelectorAll("li.dropdown.open").forEach((li) => {
+        li.classList.remove("open");
+        const t = li.querySelector(".dropdown-toggle");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+    };
+
     const dropdownToggles = navLinks.querySelectorAll(".dropdown-toggle");
     dropdownToggles.forEach((toggle) => {
       toggle.addEventListener("click", (e) => {
@@ -343,17 +390,20 @@ document.addEventListener("DOMContentLoaded", () => {
         if (parentLi) {
           // Only one dropdown open at a time
           navLinks.querySelectorAll("li.dropdown.open").forEach((li) => {
-            if (li !== parentLi) li.classList.remove("open");
+            if (li !== parentLi) {
+              li.classList.remove("open");
+              const t = li.querySelector(".dropdown-toggle");
+              if (t) t.setAttribute("aria-expanded", "false");
+            }
           });
-          parentLi.classList.toggle("open");
+          const isOpen = parentLi.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
         }
       });
     });
 
     // Touch devices on the desktop nav (e.g. iPad landscape) open dropdowns by tap:
     // close them when tapping anywhere outside, or on Escape.
-    const closeDropdowns = () =>
-      navLinks.querySelectorAll("li.dropdown.open").forEach((li) => li.classList.remove("open"));
     document.addEventListener("click", (e) => {
       if (!e.target.closest || !e.target.closest("li.dropdown")) closeDropdowns();
     });
@@ -482,21 +532,41 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initCalendarDropdowns() {
+  const closeAllCalMenus = () => {
+    document.querySelectorAll(".cal-menu.show").forEach((m) => {
+      m.classList.remove("show");
+      const prev = m.previousElementSibling;
+      if (prev) {
+        prev.classList.remove("active");
+        prev.setAttribute("aria-expanded", "false");
+      }
+    });
+  };
+
   document.querySelectorAll(".cal-dropdown").forEach((dropdown) => {
     const btn = dropdown.querySelector(".cal-btn");
     const menu = dropdown.querySelector(".cal-menu");
     if (!btn || !menu) return;
+
+    btn.setAttribute("aria-haspopup", "true");
+    btn.setAttribute("aria-expanded", "false");
+    if (!btn.hasAttribute("type")) btn.setAttribute("type", "button");
 
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       document.querySelectorAll(".cal-menu.show").forEach((m) => {
         if (m !== menu) {
           m.classList.remove("show");
-          m.previousElementSibling?.classList.remove("active");
+          const prev = m.previousElementSibling;
+          if (prev) {
+            prev.classList.remove("active");
+            prev.setAttribute("aria-expanded", "false");
+          }
         }
       });
-      menu.classList.toggle("show");
-      btn.classList.toggle("active");
+      const isOpen = menu.classList.toggle("show");
+      btn.classList.toggle("active", isOpen);
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
 
     const title = btn.dataset.title || "ICMR 2027 Event";
@@ -559,11 +629,9 @@ function initCalendarDropdowns() {
     }
   });
 
-  document.addEventListener("click", () => {
-    document.querySelectorAll(".cal-menu.show").forEach((m) => {
-      m.classList.remove("show");
-      m.previousElementSibling?.classList.remove("active");
-    });
+  document.addEventListener("click", closeAllCalMenus);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllCalMenus();
   });
 }
 
