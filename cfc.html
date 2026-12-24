@@ -253,7 +253,12 @@
                                 <li>At least one public academic profile link (e.g., Google Scholar, DBLP, ORCID, or OpenReview) to facilitate verification of their reviewer qualifications</li>
                             </ul>
                             <p>Example format: <code>John Smith; john.smith@example.com; https://scholar.google.com/citations?user=XXXXXX</code></p>
-                            <p>Any exceptional circumstances requiring an exemption must be communicated in advance and approved by the Technical Program Chairs.</p>
+                            <p>Any exceptional circumstances requiring an exemption must be communicated in advance and approved by the Technical Program Chairs:</p>
+                            <ul class="cfc-list">
+                                <li>All submissions must nominate a qualified reviewer who meets the specified eligibility criteria. No exemption will be granted solely on the grounds that none of the authors meets these criteria.</li>
+                                <li>If a qualified author is not available to review, please propose another qualified collaborator or colleague (e.g. other member of your research group) as reviewer.</li>
+                                <li>If you would like to ask for an exception for accepting an author with a publication record not including any of the listed venues as reviewer, please include a Google Scholar, DBLP, ORCID, or OpenReview profile. Such requests must be made until two weeks before the paper submission deadline.</li>
+                            </ul>
                             <h3>Eligible Venues for Qualified Reviewers</h3>
                             <p>Eligible venues include:</p>
                             <ul class="cfc-list">
@@ -296,7 +301,93 @@
             </div>
         </div>
 
-        <div class="page-section">
+        <div class="page-section" id="desk-rejection">
+            <div class="container">
+                <div class="section-layout">
+                    <div class="section-body" style="width: 100%;">
+                        <div class="bracket-heading">
+                            <div class="header-content">
+                                <h2>Desk Rejection Criteria</h2>
+                            </div>
+                        </div>
+                        <div class="cfc-content-block">
+                            <h3>Common to All Tracks of ACM ICMR</h3>
+                            <table class="policy-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Item</th>
+                                        <th scope="col">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Incomplete submission</th>
+                                        <td>Submission has no PDF, or broken PDF.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Bad formatting/template</th>
+                                        <td>Wrong template, over length or under length (more than a few lines).</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Bad metadata format</th>
+                                        <td>The title, abstract or author names have characters that are not alphanumeric or basic punctuation. Letters can have accents. Graphic characters such as emojis are not allowed. Latex code is not allowed either.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Out of scope</th>
+                                        <td>Clear out of scope regarding the themes and subjects.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">ACM code of conduct</th>
+                                        <td>The authors breached ACM code of conduct and policies (<a href="https://www.acm.org/publications/policies/plagiarism-overview" target="_blank" rel="noopener noreferrer">https://www.acm.org/publications/policies/plagiarism-overview</a>; <a href="https://www.acm.org/code-of-ethics" target="_blank" rel="noopener noreferrer">https://www.acm.org/code-of-ethics</a>).</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Dual submission</th>
+                                        <td>Between the Submission Deadline of the ACM ICMR 2027 track and the associated official notification, the submitted contributions cannot be under review or have pending decisions at other venues. This also applies to dual submissions to ACM ICMR 2027, even across different tracks. Contributions identified as dual submissions will be desk-rejected.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Plagiarism</th>
+                                        <td>Submissions that are substantially similar to published articles will be desk-rejected. Technical report versions of the paper (university or arxiv reports), are not considered plagiarism (see <a href="#arxiv-policy">ArXiv/Archive Policy below</a>).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h3>Specific to the Main Technical Track of ACM ICMR 2027</h3>
+                            <table class="policy-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Item</th>
+                                        <th scope="col">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Exceeding number of submissions per author or qualified reviewer</th>
+                                        <td>
+                                            <p>Authors submitting more than 5 papers will see their 6th, 7th, etc. submissions (in submission ID order) desk-rejected, independently of whether or not one of the first 5 submissions is desk rejected for another reason. The limit of 5 submissions applies jointly to the Technical Track and BNI.</p>
+                                            <p>Authors nominating a qualified reviewer who has already been nominated by more than 5 papers will see their papers desk-rejected, regardless of whether one of the first 5 submissions is desk-rejected for another reason.</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Responsible review</th>
+                                        <td>One or more of the co-authors did not submit the review on time, or the submitted review is of insufficient quality (at the discretion of the Program Chairs). This implies a limited number (r=5) of reviews per reviewer.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Clear evidence of AI generated review</th>
+                                        <td>The Program co-Chairs are allowed to desk-reject the papers of author-reviewers if they consider there is enough evidence that the submitted reviews are AI-generated reviews. The use of AI tools to polish and enhance the language of the review text is authorised. Such desk-rejections are actionable at the discretion of the Program co-Chairs.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Hidden prompt to condition automatic AI reviews</th>
+                                        <td>The paper contains instructions directed at AI tools not visible to human readers.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-section alt-bg">
             <div class="container">
                 <div class="section-layout">
                     <div class="section-body" style="width: 100%;">
@@ -330,7 +421,7 @@
                             <h3>Submission</h3>
                             <p>ICMR 2027 uses Microsoft CMT for paper submissions. Papers must be submitted via the following link: <a href="https://cmt3.research.microsoft.com/ACMICMR2027/" target="_blank" rel="noopener noreferrer">https://cmt3.research.microsoft.com/ACMICMR2027/</a></p>
 
-                            <h3>ArXiv/Archive Policy</h3>
+                            <h3 id="arxiv-policy">ArXiv/Archive Policy</h3>
                             <p>In accordance with ACM guidelines, ICMR 2027 adheres to the following policy regarding arXiv papers:
                             </p>
                             <p>We define a publication as a written piece documenting scientific work that was submitted for review
@@ -355,7 +446,7 @@
             </div>
         </div>
 
-        <div class="page-section alt-bg" id="hybrid-policy">
+        <div class="page-section" id="hybrid-policy">
             <div class="container">
                 <div class="section-layout">
                     <div class="section-body" style="width: 100%;">

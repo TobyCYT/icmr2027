@@ -3178,3 +3178,66 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
         font-size: 0.98rem;
     }
 }
+
+/* ==========================================================================
+   15. POLICY & CRITERIA TABLES
+   ========================================================================== */
+.policy-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 2rem;
+}
+
+.policy-table thead th {
+    border-bottom: 2px solid var(--burgundy);
+    text-align: left;
+    padding: 0.75rem 1rem 0.75rem 0;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.policy-table tbody th,
+.policy-table tbody td {
+    border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+    padding: 0.95rem 1rem 0.95rem 0;
+    vertical-align: top;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.policy-table tbody th {
+    width: 28%;
+    font-weight: 600;
+    color: var(--ink);
+    padding-right: 1.5rem;
+}
+
+.policy-table td p {
+    text-align: left;
+    hyphens: none;
+    margin-bottom: 0.65rem;
+}
+
+.policy-table td p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .policy-table thead {
+        display: none;
+    }
+
+    .policy-table tbody tr {
+        display: block;
+        border-bottom: 1px solid rgba(29, 29, 31, 0.14);
+        padding: 0.9rem 0;
+    }
+
+    .policy-table tbody th,
+    .policy-table tbody td {
+        display: block;
+        width: 100%;
+        border-bottom: none;
+        padding: 0.25rem 0;
+    }
+}
