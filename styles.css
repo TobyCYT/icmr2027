@@ -42,6 +42,10 @@ p {
     hyphens: auto;
 }
 
+html, body {
+    overflow-x: clip;
+}
+
 body {
     background-color: #f4f4f9;
     color: #333;
@@ -760,6 +764,7 @@ h2.bracket-heading::before,
 
 .section-body {
     flex: 1;
+    min-width: 0;
 }
 
 .section-body h2 {
@@ -3222,7 +3227,21 @@ body.is-mobile-nav .hamburger.active .bar:nth-child(3) {
     margin-bottom: 0;
 }
 
+.cfc-content-block a,
+.cfc-content-block code,
+.policy-table th,
+.policy-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
 @media (max-width: 768px) {
+    .policy-table,
+    .policy-table tbody {
+        display: block;
+        width: 100%;
+    }
+
     .policy-table thead {
         display: none;
     }
